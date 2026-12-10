@@ -1,0 +1,159 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="aws-datalake-ref-arch" name="AWS Serverless Data Lake Architecture">
+    <mxGraphModel dx="2188" dy="969" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="960" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b&gt;Serverless Event-Driven Data Lake Architecture on AWS&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#545B64&quot; style=&quot;font-size: 11px;&quot;&gt;Amazon S3 (Date-Partitioned Raw &amp;amp; Parquet Layers) · AWS Glue Crawler &amp;amp; Data Quality · Amazon Athena · AWS KMS (SSE-KMS CMK) · AWS Academy Learner Lab (us-east-1, LabRole)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="48" width="1520" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sources_grp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#879196;strokeWidth=1.2;dashed=1;dashPattern=5 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;container=1;collapsible=0;" value="External Data Sources" vertex="1">
+          <mxGeometry height="475" width="195" x="35" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="src_nyc_tlc" parent="ext_sources_grp" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#232F3E;" value="&lt;b&gt;NYC TLC Open Data&lt;/b&gt;&lt;br&gt;Yellow Taxi Trips (CSV)&lt;br&gt;+ taxi_zone_lookup.csv&lt;br&gt;(&amp;lt; 5 GB, Daily Partitions)" vertex="1">
+          <mxGeometry height="95" width="150" x="22" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="src_holdout" parent="ext_sources_grp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#545B64;strokeWidth=1.2;dashed=1;fontSize=10;fontFamily=Helvetica;fontColor=#232F3E;" value="&lt;b&gt;Incremental Staging&lt;/b&gt;&lt;br&gt;New Daily Partition&lt;br&gt;(dt=YYYY-MM-DD/trips.csv)&lt;br&gt;End-to-End Ingestion Test" vertex="1">
+          <mxGeometry height="85" width="150" x="22" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;strokeWidth=1.6;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#232F3E;fontFamily=Helvetica;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="845" width="1065" x="275" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_region" parent="aws_cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;strokeWidth=1.4;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;fontColor=#147EBA;dashed=1;dashPattern=6 4;fontFamily=Helvetica;" value="Region: us-east-1 (N. Virginia)" vertex="1">
+          <mxGeometry height="785" width="1025" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_storage" parent="aws_region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF4;strokeColor=#3F8624;strokeWidth=1.4;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#245B12;fontFamily=Helvetica;container=1;collapsible=0;" value="Storage Layer — Amazon S3 Data Lake Bucket (SSE-KMS)" vertex="1">
+          <mxGeometry height="475" width="285" x="25" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_raw" parent="zone_storage" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;S3 Raw Zone (CSV)&lt;/b&gt;&lt;br&gt;raw/trips/dt=YYYY-MM-DD/&lt;br&gt;raw/zones/taxi_zone_lookup.csv" vertex="1">
+          <mxGeometry height="50" width="50" x="118" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_processed" parent="zone_storage" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;S3 Processed Zone (Parquet)&lt;/b&gt;&lt;br&gt;processed/parquet_uncompressed/&lt;br&gt;processed/parquet_snappy/" vertex="1">
+          <mxGeometry height="50" width="50" x="118" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_results" parent="zone_storage" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;S3 Query Results Zone&lt;/b&gt;&lt;br&gt;athena-results/&lt;br&gt;(SSE-KMS Encrypted Output)" vertex="1">
+          <mxGeometry height="50" width="50" x="118" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_catalog" parent="aws_region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF8FF;strokeColor=#8C4FFF;strokeWidth=1.4;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#5A2CA0;fontFamily=Helvetica;container=1;collapsible=0;" value="Event-Driven Ingestion, Catalog &amp;amp; Data Quality" vertex="1">
+          <mxGeometry height="475" width="355" x="380" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_lambda" parent="zone_catalog" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;Incremental Trigger&lt;br&gt;(Python 3.11 | LabRole)" vertex="1">
+          <mxGeometry height="50" width="50" x="55" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="glue_crawler" parent="zone_catalog" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS Glue Crawler&lt;/b&gt;&lt;br&gt;2 Targets (trips, zones)&lt;br&gt;CRAWL_NEW_FOLDERS_ONLY" vertex="1">
+          <mxGeometry height="50" width="50" x="235" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="glue_dq" parent="zone_catalog" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS Glue Data Quality&lt;/b&gt;&lt;br&gt;DQDL Ruleset Evaluation&lt;br&gt;&amp;amp; Issue Reporting" vertex="1">
+          <mxGeometry height="50" width="50" x="55" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="glue_catalog" parent="zone_catalog" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS Glue Data Catalog&lt;/b&gt;&lt;br&gt;Central Metadata Store&lt;br&gt;&amp;amp; Daily Partitions (dt)" vertex="1">
+          <mxGeometry height="50" width="50" x="235" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_analytics" parent="aws_region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAF8FF;strokeColor=#8C4FFF;strokeWidth=1.4;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#5A2CA0;fontFamily=Helvetica;container=1;collapsible=0;" value="Serverless SQL &amp;amp; ETL" vertex="1">
+          <mxGeometry height="475" width="205" x="795" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="athena_wg" parent="zone_analytics" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;Amazon Athena&lt;/b&gt;&lt;br&gt;Workgroup (1 GB Scan Limit)&lt;br&gt;CTAS &amp;amp; INSERT INTO Parquet&lt;br&gt;10+ SQL &amp;amp; DQ Audit Queries" vertex="1">
+          <mxGeometry height="50" width="50" x="78" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_foundation" parent="aws_region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#232F3E;strokeWidth=1.4;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;container=1;collapsible=0;" value="Security, Monitoring &amp;amp; IaC" vertex="1">
+          <mxGeometry height="170" width="975" x="25" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="kms_cmk" parent="zone_foundation" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS KMS (CMK)&lt;/b&gt;&lt;br&gt;alias/datalake-s3-kms&lt;br&gt;SSE-KMS + S3 Bucket Key" vertex="1">
+          <mxGeometry height="50" width="50" x="105" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="iam_policy" parent="zone_foundation" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;IAM &amp;amp; S3 Bucket Policy&lt;/b&gt;&lt;br&gt;LabRole + Explicit Deny&lt;br&gt;(Unencrypted / Wrong CMK / HTTP)" vertex="1">
+          <mxGeometry height="50" width="50" x="355" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" parent="zone_foundation" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;Lambda &amp;amp; Glue Logs&lt;br&gt;Athena Metrics &amp;amp; Error Alarms" vertex="1">
+          <mxGeometry height="50" width="50" x="615" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudformation" parent="zone_foundation" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;spacingTop=4;fontFamily=Helvetica;" value="&lt;b&gt;AWS CloudFormation&lt;/b&gt;&lt;br&gt;Declarative IaC (YAML)&lt;br&gt;Tags: Project &amp;amp; Owner" vertex="1">
+          <mxGeometry height="50" width="50" x="835" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_output_grp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#879196;strokeWidth=1.2;dashed=1;dashPattern=5 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=11;fontStyle=1;fontColor=#232F3E;fontFamily=Helvetica;container=1;collapsible=0;" value="Query Output &amp;amp; Charts" vertex="1">
+          <mxGeometry height="475" width="195" x="1375" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard_out" parent="ext_output_grp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=1.5;fontSize=10;fontFamily=Helvetica;fontColor=#232F3E;" value="&lt;b&gt;Results &amp;amp; Cost Dashboard&lt;/b&gt;&lt;br&gt;Python (pandas, matplotlib)&lt;br&gt;CSV vs Parquet vs Snappy&lt;br&gt;Scanned vs Billed (10 MB Min)" vertex="1">
+          <mxGeometry height="95" width="160" x="18" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="f1_upload" edge="1" parent="1" source="src_nyc_tlc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s3_raw" value="(1) Upload CSV&lt;br&gt;(SSE-KMS, HTTPS)">
+          <mxGeometry relative="1" x="-0.22" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f1b_inc" edge="1" parent="1" source="src_holdout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#545B64;strokeWidth=1.2;dashed=1;fontSize=9;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="s3_raw" value="New Day Upload">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="498" />
+              <mxPoint x="255" y="268" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2_event" edge="1" parent="1" source="s3_raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ED7100;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="aws_lambda" value="(2) S3 ObjectCreated&lt;br&gt;(raw/trips/*.csv)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3_trigger" edge="1" parent="1" source="aws_lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ED7100;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="glue_crawler" value="(3) Start Crawler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4_crawl" edge="1" parent="1" source="glue_crawler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.3;dashed=1;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s3_raw" value="(4) Crawl 2 S3 Targets (raw/trips/, raw/zones/)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="205" />
+              <mxPoint x="463" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f5_catalog" edge="1" parent="1" source="glue_crawler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="glue_catalog" value="(5) Register Schema&lt;br&gt;&amp;amp; Partitions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="255" />
+              <mxPoint x="995" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6_dq" edge="1" parent="1" source="glue_catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.4;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="glue_dq" value="(6) Evaluate&lt;br&gt;DQDL Rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7_meta" edge="1" parent="1" source="glue_catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="athena_wg" value="(7) Read Metadata">
+          <mxGeometry relative="1" x="0.15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="935" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8_ctas" edge="1" parent="1" source="athena_wg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s3_processed" value="(8) CTAS / INSERT Parquet &amp;amp; Read Partitioned Data">
+          <mxGeometry relative="1" x="-0.18" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1245" y="388" />
+              <mxPoint x="1245" y="675" />
+              <mxPoint x="640" y="675" />
+              <mxPoint x="640" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8b_results" edge="1" parent="1" source="athena_wg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=1.2;dashed=1;fontSize=9;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="s3_results" value="Write Results">
+          <mxGeometry relative="1" x="0.65" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1245" y="388" />
+              <mxPoint x="1245" y="675" />
+              <mxPoint x="640" y="675" />
+              <mxPoint x="640" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f9_dash" edge="1" parent="1" source="athena_wg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=9.5;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="dashboard_out" value="(9) Query Outputs&lt;br&gt;&amp;amp; Scan Metrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_kms_link" edge="1" parent="1" source="kms_cmk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DD344C;strokeWidth=1.3;dashed=1;fontSize=9;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.46;entryY=1;entryDx=0;entryDy=0;" target="zone_storage" value="SSE-KMS (CMK)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f_cw_link" edge="1" parent="1" source="cloudwatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=1.3;dashed=1;fontSize=9;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.73;entryY=1;entryDx=0;entryDy=0;" target="zone_catalog" value="Logs, Metrics &amp;amp; Alarms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

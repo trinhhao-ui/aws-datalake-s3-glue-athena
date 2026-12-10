@@ -1,0 +1,35 @@
+# AWS credentials, keys, and secrets (NEVER commit)
+.aws/
+*credentials*
+*.pem
+*.ppk
+labsuser*
+.env
+.env.*
+*.key
+*.secret
+
+# Large raw and processed dataset files
+data_local/
+incremental_staging/
+raw/
+processed/
+*.parquet
+*.csv
+*.zip
+*.gz
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+.vscode/
+.idea/

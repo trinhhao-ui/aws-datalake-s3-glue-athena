@@ -1,0 +1,174 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Week 1 stack: KMS key, S3 Data Lake bucket, Bucket Policy, and Athena Workgroup (us-east-1, LabRole).
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: DataLake-S3-Glue-Athena
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Project
+  OwnerName:
+    Type: String
+    Default: '24110013'
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Owner (Student ID)
+  BucketName:
+    Type: String
+    AllowedPattern: '^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$'
+    ConstraintDescription: Lowercase letters, numbers, and hyphens only (3-63 chars).
+    Description: S3 bucket name for Data Lake
+  AthenaScanLimitBytes:
+    Type: Number
+    Default: 1073741824
+    MinValue: 10485760
+    MaxValue: 5368709120
+    Description: Max bytes scanned per query in Athena Workgroup (default 1 GiB)
+
+Resources:
+  DataLakeKmsKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: KMS CMK for S3 Data Lake and Athena results
+      KeyUsage: ENCRYPT_DECRYPT
+      KeySpec: SYMMETRIC_DEFAULT
+      EnableKeyRotation: false
+      PendingWindowInDays: 7
+      KeyPolicy:
+        Version: '2012-10-17'
+        Id: datalake-kms-cmk-policy
+        Statement:
+          - Sid: EnableAccountRootAdministration
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: AllowLabRoleCryptographicOperations
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${AWS::AccountId}:role/LabRole'
+            Action:
+              - 'kms:Encrypt'
+              - 'kms:Decrypt'
+              - 'kms:ReEncrypt*'
+              - 'kms:GenerateDataKey*'
+              - 'kms:DescribeKey'
+            Resource: '*'
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerName
+
+  DataLakeKmsKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: alias/datalake-s3-kms
+      TargetKeyId: !Ref DataLakeKmsKey
+
+  DataLakeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: 'aws:kms'
+              KMSMasterKeyID: !GetAtt DataLakeKmsKey.Arn
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteMultipartUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+          - Id: ExpireTemporaryAthenaQueryResults
+            Status: Enabled
+            Prefix: athena-results/
+            ExpirationInDays: 14
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerName
+
+  DataLakeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataLakeBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyUnencryptedObjectUploads
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:PutObject'
+            Resource: !Sub '${DataLakeBucket.Arn}/*'
+            Condition:
+              StringNotEquals:
+                's3:x-amz-server-side-encryption': 'aws:kms'
+          - Sid: DenyWrongKmsKeyUploads
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:PutObject'
+            Resource: !Sub '${DataLakeBucket.Arn}/*'
+            Condition:
+              StringNotEquals:
+                's3:x-amz-server-side-encryption-aws-kms-key-id': !GetAtt DataLakeKmsKey.Arn
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt DataLakeBucket.Arn
+              - !Sub '${DataLakeBucket.Arn}/*'
+            Condition:
+              Bool:
+                'aws:SecureTransport': 'false'
+
+  DataLakeAthenaWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: datalake-analytics-wg
+      Description: Athena v3 Workgroup with 1 GiB query scan limit and SSE-KMS output
+      State: ENABLED
+      RecursiveDeleteOption: true
+      WorkGroupConfiguration:
+        EngineVersion:
+          SelectedEngineVersion: 'Athena engine version 3'
+        BytesScannedCutoffPerQuery: !Ref AthenaScanLimitBytes
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        ResultConfiguration:
+          OutputLocation: !Sub 's3://${DataLakeBucket}/athena-results/'
+          EncryptionConfiguration:
+            EncryptionOption: SSE_KMS
+            KmsKey: !GetAtt DataLakeKmsKey.Arn
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerName
+
+Outputs:
+  BucketNameOut:
+    Description: S3 Data Lake bucket name
+    Value: !Ref DataLakeBucket
+  KmsKeyArnOut:
+    Description: KMS CMK ARN
+    Value: !GetAtt DataLakeKmsKey.Arn
+  KmsKeyAliasOut:
+    Description: KMS CMK Alias
+    Value: !Ref DataLakeKmsKeyAlias
+  AthenaWorkGroupOut:
+    Description: Athena Workgroup name
+    Value: !Ref DataLakeAthenaWorkGroup
