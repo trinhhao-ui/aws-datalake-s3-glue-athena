@@ -10,7 +10,7 @@ Parameters:
     Description: Tag Project
   OwnerName:
     Type: String
-    Default: '24110013'
+    Default: '24110013-24110040'
     AllowedPattern: '^[A-Za-z0-9._-]+$'
     Description: Tag Owner (Student ID)
   BucketName:
