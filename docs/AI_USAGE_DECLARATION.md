@@ -1,4 +1,6 @@
-# Phụ lục B – Bản khai báo Sử dụng AI (Tuần 1)
+# Phụ lục B – Bản khai báo Sử dụng AI (Cập nhật đến Tuần 2)
+
+## 1. Tuần 1 (08/12/2026 – 11/12/2026)
 
 | Phần công việc | Công cụ AI | Nội dung đã hỏi / Mục đích sử dụng | Cách kiểm tra và điều chỉnh kết quả |
 | :--- | :--- | :--- | :--- |
@@ -9,11 +11,22 @@
 
 ---
 
-## Bảng phân công đóng góp của nhóm
+## 2. Tuần 2 (12/12/2026 – 18/12/2026)
+
+| Phần công việc | Công cụ AI | Nội dung đã hỏi / Mục đích sử dụng | Cách kiểm tra và điều chỉnh kết quả |
+| :--- | :--- | :--- | :--- |
+| File CloudFormation `week2-glue.yaml` & `upload_week2_raw.sh` | Gemini | Nhờ viết mẫu YAML tạo Glue Database, Glue Crawler dùng `LabRole` và script upload `29` ngày CSV lên S3 kèm KMS CMK | Tự chạy deploy trên `us-east-1` phát hiện lỗi `SchemaChangePolicy`, tự sửa `UpdateBehavior` sang `LOG` cho đúng điều kiện `CRAWL_NEW_FOLDERS_ONLY`, kiểm tra `head-object` đủ `30/30` file và xác nhận Crawler tạo đúng 2 bảng `trips` (`29` partitions) & `zones` |
+| Nhật ký Tuần 2 (`docs/WORKLOG_WEEK2.md`) | Gemini | Nhờ gợi ý cách sắp xếp bảng worklog Tuần 2 bám sát mẫu Tuần 1 | Tự điền số giờ thực tế (`8.5h`), đối chiếu lại thời gian chạy Crawler (`42 s`, `0.121` DPU-hours) và chèn 4 ảnh chụp full màn hình AWS Console vào `evidence/w2/` |
+| | | | |
+| | | | |
+
+---
+
+## Bảng phân công đóng góp của nhóm *(Bảng chung cả 4 tuần)*
 
 | Sinh viên | Trách nhiệm chính | Tổng số giờ (4 tuần) | Chữ ký |
 | :--- | :--- | :---: | :--- |
-| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | `8.5h` (Tuần 1) – *(chốt tổng ở Tuần 4)* | |
-| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `CTAS` / `INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí & vẽ biểu đồ | `8.0h` (Tuần 1) – *(chốt tổng ở Tuần 4)* | |
+| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | `17.0h` *(Tuần 1: `8.5h`, Tuần 2: `8.5h` – chốt tổng ở Tuần 4)* | |
+| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `CTAS` / `INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí & vẽ biểu đồ | `8.0h` *(Tuần 1: `8.0h` – cập nhật Tuần 2 trên nhánh `nguyen`)* | |
 
 Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi thực hiện trên tài khoản AWS Learner Lab của nhóm, và mọi sự hỗ trợ từ AI cũng như các nguồn tài liệu bên ngoài đều đã được khai báo đầy đủ ở trên.
