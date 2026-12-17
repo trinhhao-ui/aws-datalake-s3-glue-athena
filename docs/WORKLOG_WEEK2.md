@@ -17,7 +17,7 @@
 
 | Ngày | Công việc đã thực hiện | Số giờ | Dịch vụ / Tài nguyên AWS | Minh chứng (link / tệp) | Vấn đề gặp phải & Cách giải quyết |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| **Tổng cộng** | | | | | |
+| 14/12 | Thiết kế kịch bản chuyển đổi Parquet (`NONE` vs `SNAPPY`), chọn bộ 10 câu SQL phân tích NYC Yellow Taxi (`JOIN`, `CTE`, Window Functions, Partition Pruning) và thống nhất công thức tính `Billed` tối thiểu `10 MB/query` | 2.5 | Amazon Athena (Engine v3), Glue Data Catalog | `sql/00_ctas_parquet.sql`; `sql/01_analytics_queries.sql` | Bảng `trips` trong Glue Catalog có cột thời gian đọc dạng `string` và ô số trống (`NULL`) nên cần ép kiểu `TRY_CAST` trước khi ghi ra Parquet |
+| 15/12 | Viết bộ lệnh trong `00_ctas_parquet.sql`, 16 truy vấn trong `01_analytics_queries.sql` và script `benchmark_athena_week2.py` tự động đo `DataScannedInBytes`, `Billed` và `EngineExecutionTimeInMillis` | 2.5 | Amazon Athena, Python (`boto3`) | `sql/00_ctas_parquet.sql`; `sql/01_analytics_queries.sql`; `scripts/benchmark_athena_week2.py`; `requirements.txt` | Kiểm tra tên đủ 20 cột từ `trips.csv` (có `cbd_congestion_fee`, `airport_fee`) và tách `import boto3` để script hỗ trợ `--help` sạch trên `.venv` |
+| 17/12 | Bật Learner Lab (`us-east-1`), tạo 2 bảng Parquet trong `processed/` (`92.40 MiB` & `69.13 MiB`, đủ `3,208,359` dòng / `29` ngày), chạy benchmark 16 câu SQL (`16/16` thành công), chụp 4 ảnh full màn hình (Account ID, Region, giờ) vào `evidence/w2/`, hoàn thiện số liệu vào `REPORT_WEEK2.md` & `README.md` rồi bấm **End Lab** | 3.5 | Amazon Athena (Engine v3), S3 (`processed/`), Glue Catalog | `evidence/w2/athena_ctas_parquet.png`; `evidence/w2/s3_processed_sizes.png`; `evidence/w2/athena_row_check.png`; `evidence/w2/athena_queries_sample.png`; `evidence/w2/benchmark_results.csv` | 1) Workgroup bật `EnforceWorkGroupConfiguration=true` nên chặn `CTAS external_location` → chuyển sang `CREATE EXTERNAL TABLE` + `INSERT INTO` để vừa giữ khóa `1 GB` & `SSE-KMS`, vừa ghi thẳng vào `processed/`.<br>2) `parquet.compression='UNCOMPRESSED'` bị Athena v3 fallback về `GZIP` (`56.36 MiB`) → kiểm tra bằng `pyarrow` và sửa thành `'NONE'` để ra đúng `UNCOMPRESSED` (`92.40 MiB`), chạy lại benchmark chuẩn |
+| **Tổng cộng** | | **8.5** | | | |

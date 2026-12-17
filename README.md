@@ -6,7 +6,7 @@
 - **Nhóm thực hiện:**
   - Sinh viên 1: Trịnh Văn Phú Hào – MSSV: `24110013`
   - Sinh viên 2: Lê Đàm Nguyên – MSSV: `24110040` (Nhóm trưởng)
-- **Thời gian thực hiện:** 08/12/2026 – 05/01/2027 (Tuần 1: `08/12/2026 – 11/12/2026`)
+- **Thời gian thực hiện:** 08/12/2026 – 05/01/2027 (Tuần 1: `08/12/2026 – 11/12/2026` · Tuần 2: `12/12/2026 – 18/12/2026`)
 - **GitHub Repo:** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena
 - **Lịch sử commit (`main`):** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/commits/main/
 
@@ -247,3 +247,70 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 | :--- | :--- | :--- |
 | **Trịnh Văn Phú Hào** (`24110013`) | Upload 29 ngày CSV (`raw/trips/`) và `taxi_zone_lookup.csv` (`raw/zones/`) lên S3 kèm KMS CMK ARN; tạo Glue Database và Glue Crawler (`LabRole`, 2 targets, `CRAWL_NEW_FOLDERS_ONLY`) chạy cập nhật Glue Data Catalog; viết IaC/script cho phần Glue | Dữ liệu `raw/` trên S3, bảng trong Glue Catalog, ảnh chụp vào `evidence/w2/`, commit trên nhánh `hao` |
 | **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `CTAS` (Engine v3) tạo 2 bảng Parquet ở `processed/` (không nén & nén Snappy); viết và chạy thử bộ `10+` câu SQL phân tích (`JOIN`, `CTE`, Window Functions, Partition Pruning) lưu vào `sql/`; tổng hợp Worklog Tuần 2 | 2 bảng Parquet trong `processed/`, thư mục `sql/` có 10+ truy vấn chạy thành công, ảnh chụp Athena vào `evidence/w2/`, commit trên nhánh `nguyen` |
+
+
+---
+
+## 8. Báo cáo Tuần 2 (`12/12/2026 – 18/12/2026`) & Kế hoạch Tuần 3
+
+- **Số giờ thực tế Tuần 2:** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.5` giờ**
+- **Báo cáo chi tiết Tuần 2:** [`docs/REPORT_WEEK2.md`](docs/REPORT_WEEK2.md)
+- **Nhật ký công việc Tuần 2 (Phụ lục A):** [`docs/WORKLOG_WEEK2.md`](docs/WORKLOG_WEEK2.md)
+- **Khai báo sử dụng AI (Phụ lục B – cập nhật đến Tuần 2):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
+
+### 8.1. Thành phần bổ sung ở Tuần 2
+
+```text
+├── docs/
+│   ├── REPORT_WEEK2.md               # Báo cáo Tuần 2 & Kế hoạch triển khai Tuần 3
+│   └── WORKLOG_WEEK2.md              # Bản tách Nhật ký công việc Tuần 2 (Phụ lục A)
+├── infrastructure/
+│   └── week2-glue.yaml               # CloudFormation tạo Glue Database & Crawler (2 targets, CRAWL_NEW_FOLDERS_ONLY)
+├── scripts/
+│   ├── upload_week2_raw.sh           # Upload 29 ngày CSV (raw/trips/) + zones lên S3 kèm KMS CMK
+│   └── benchmark_athena_week2.py     # Chạy tự động 16 câu SQL & đo Data scanned / Billed / Time
+├── sql/
+│   ├── 00_ctas_parquet.sql           # Tạo 2 bảng Parquet (NONE & SNAPPY) và đối chiếu 3,208,359 dòng
+│   └── 01_analytics_queries.sql      # 6 câu đối chứng CSV/Parquet + 10 câu SQL phân tích NYC Taxi
+└── evidence/
+    └── w2/                           # Ảnh chụp màn hình AWS Console & benchmark_results.csv Tuần 2
+```
+
+### 8.2. Quy trình triển khai Tuần 2
+
+1. **Upload 29 ngày CSV (`dt=2025-01-01` → `2025-01-29`) & `taxi_zone_lookup.csv` kèm KMS CMK:**
+   ```bash
+   bash scripts/upload_week2_raw.sh datalake-foundation us-east-1 data_local/raw
+   ```
+2. **Deploy Glue Database & Crawler (`LabRole`, 2 S3 targets tách riêng) và chạy Crawler:**
+   ```bash
+   aws cloudformation deploy \
+     --region us-east-1 \
+     --stack-name datalake-glue \
+     --template-file infrastructure/week2-glue.yaml \
+     --tags Project=DataLake-S3-Glue-Athena Owner=24110013-24110040
+   aws glue start-crawler --region us-east-1 --name nyc-taxi-raw-crawler
+   ```
+3. **Chuyển đổi Parquet (`DDL + INSERT INTO`) & chạy benchmark `10+` câu SQL:** Chạy [`sql/00_ctas_parquet.sql`](sql/00_ctas_parquet.sql) trên Athena Workgroup `datalake-analytics-wg`, sau đó chạy [`scripts/benchmark_athena_week2.py`](scripts/benchmark_athena_week2.py) để xuất bảng kết quả vào `evidence/w2/benchmark_results.csv` và tổng hợp trong [`docs/REPORT_WEEK2.md`](docs/REPORT_WEEK2.md).
+
+### 8.3. Tóm tắt kết quả Tuần 2
+
+| Hạng mục | Trạng thái | Kết quả thực tế |
+| :--- | :---: | :--- |
+| Upload 29 ngày CSV + `zones` lên S3 (`SSE-KMS`) | **Hoàn tất** | `30/30` file (`324.54 MiB`), xác nhận `SSE=aws:kms` + `BucketKey=True` |
+| Glue Database `datalake_nyc_taxi_db` & Crawler `nyc-taxi-raw-crawler` | **Hoàn tất** | Stack `datalake-glue` `CREATE_COMPLETE`; Crawler chạy `42 s` (`0.121` DPU-hours) tạo `trips` (`29` partitions) & `zones` |
+| Bảng Parquet `NONE` (`92.40 MiB`) & `SNAPPY` (`69.13 MiB`) | **Hoàn tất** | Đủ `3,208,359` dòng / `29` ngày trên cả 3 lớp (`-71.53%` & `-78.70%` dung lượng so với CSV) |
+| Bộ 16 câu SQL đối chứng & phân tích (`benchmark_results.csv`) | **Hoàn tất** | `16/16` `SUCCEEDED`; full scan giảm `324.53 → 11.48 MiB` (`-96.46%`), lọc 1 ngày Snappy quét `0.491 MiB` (`-99.85%`) |
+| Ảnh chụp `evidence/w2/*.png`, Worklog & AI Declaration | **Hoàn tất** | Đủ `8/8` ảnh + `benchmark_results.csv`; `WORKLOG_WEEK2.md` (`Hào: 8.5h`, `Nguyên: 8.5h`) |
+
+**Thay đổi thực tế so với dự kiến ban đầu (Mục 7):**
+- **Đổi `CTAS` sang `CREATE EXTERNAL TABLE + INSERT INTO`:** Workgroup `datalake-analytics-wg` bật `EnforceWorkGroupConfiguration: true` nên Athena chặn `external_location` trong `CTAS` (nếu bỏ thì dữ liệu rơi vào `athena-results/` sẽ bị Lifecycle xóa sau 14 ngày). Dùng `CREATE EXTERNAL TABLE` trỏ thẳng `processed/` + `INSERT INTO` giải quyết được mà vẫn giữ khóa `1 GB` & `SSE-KMS`.
+- **Dùng `'parquet.compression'='NONE'` thay cho `'UNCOMPRESSED'`:** Athena Engine v3 tự chuyển `'UNCOMPRESSED'` về `GZIP` (`56.36 MiB`); kiểm tra lại bằng `pyarrow` thấy `'NONE'` mới tạo đúng Parquet không nén (`92.40 MiB`).
+- **Sửa `UpdateBehavior: LOG` trên Glue Crawler:** Khi bật `CRAWL_NEW_FOLDERS_ONLY`, AWS Glue bắt buộc cả `UpdateBehavior` và `DeleteBehavior` phải đặt `LOG`.
+
+### 8.4. Kế hoạch & Phân công Tuần 3 (`19/12/2026 – 25/12/2026`)
+
+| Thành viên | Nhiệm vụ chính Tuần 3 | Sản phẩm & Minh chứng dự kiến |
+| :--- | :--- | :--- |
+| **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không ghi cứng secret) & gắn S3 Event; upload `2` ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script dựng lại hệ thống & xem Cost Explorer *(không dùng EC2/VPC nên không phát sinh SG)* | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer vào `evidence/w3/`, commit nhánh `hao` |
+| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `INSERT INTO` nạp `2` ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) giữ mã hóa `SSE-KMS`; viết luật Glue Data Quality (`DQDL`) và SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh kết quả DQDL & Athena vào `evidence/w3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |

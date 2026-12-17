@@ -17,8 +17,8 @@
 | :--- | :--- | :--- | :--- |
 | File CloudFormation `week2-glue.yaml` & `upload_week2_raw.sh` | Gemini | Nhờ viết mẫu YAML tạo Glue Database, Glue Crawler dùng `LabRole` và script upload `29` ngày CSV lên S3 kèm KMS CMK | Tự chạy deploy trên `us-east-1` phát hiện lỗi `SchemaChangePolicy`, tự sửa `UpdateBehavior` sang `LOG` cho đúng điều kiện `CRAWL_NEW_FOLDERS_ONLY`, kiểm tra `head-object` đủ `30/30` file và xác nhận Crawler tạo đúng 2 bảng `trips` (`29` partitions) & `zones` |
 | Nhật ký Tuần 2 (`docs/WORKLOG_WEEK2.md`) | Gemini | Nhờ gợi ý cách sắp xếp bảng worklog Tuần 2 bám sát mẫu Tuần 1 | Tự điền số giờ thực tế (`8.5h`), đối chiếu lại thời gian chạy Crawler (`42 s`, `0.121` DPU-hours) và chèn 4 ảnh chụp full màn hình AWS Console vào `evidence/w2/` |
-| | | | |
-| | | | |
+| File SQL `00_ctas_parquet.sql` & `01_analytics_queries.sql` | Gemini | Nhờ viết mẫu tạo 2 bảng Parquet (`NONE` / `SNAPPY`) và 16 câu SQL đối chứng + phân tích NYC Taxi | Khi chạy trên `datalake-analytics-wg` gặp lỗi `CTAS external_location` bị chặn và lỗi `UNCOMPRESSED` fallback về `GZIP`; tự đổi sang `CREATE EXTERNAL TABLE` + `INSERT INTO` dùng `'parquet.compression'='NONE'`, kiểm tra codec bằng `pyarrow` và chạy pass `16/16` câu trên AWS |
+| Script `benchmark_athena_week2.py` & `REPORT_WEEK2.md` | Gemini | Nhờ viết script `boto3` đo `Data scanned` / `Billed` và dàn ý báo cáo Tuần 2 + kế hoạch Tuần 3 | Tự chạy trên `.venv`, đối chiếu file `evidence/w2/benchmark_results.csv` và điền số liệu thật (`324.53 MiB` vs `92.40 MiB` vs `69.13 MiB`) kèm ảnh chụp Athena/S3 vào báo cáo |
 
 ---
 
@@ -27,6 +27,6 @@
 | Sinh viên | Trách nhiệm chính | Tổng số giờ (4 tuần) | Chữ ký |
 | :--- | :--- | :---: | :--- |
 | Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | `17.0h` *(Tuần 1: `8.5h`, Tuần 2: `8.5h` – chốt tổng ở Tuần 4)* | |
-| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `CTAS` / `INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí & vẽ biểu đồ | `8.0h` *(Tuần 1: `8.0h` – cập nhật Tuần 2 trên nhánh `nguyen`)* | |
+| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `CTAS` / `INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí & vẽ biểu đồ | `16.5h` *(Tuần 1: `8.0h`, Tuần 2: `8.5h` – chốt tổng ở Tuần 4)* | |
 
 Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi thực hiện trên tài khoản AWS Learner Lab của nhóm, và mọi sự hỗ trợ từ AI cũng như các nguồn tài liệu bên ngoài đều đã được khai báo đầy đủ ở trên.
