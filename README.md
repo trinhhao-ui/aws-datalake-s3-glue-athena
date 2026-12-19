@@ -170,21 +170,21 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 - **Dữ liệu NYC Yellow Taxi tháng 01/2025 đã chuẩn bị local:**
   - Lọc từ `3,475,226` dòng gốc giữ lại `3,475,204` dòng đúng tháng `01/2025` (bỏ `22` dòng lệch tháng), tách thành `29` ngày đầu (`dt=2025-01-01` đến `2025-01-29`) và `2` ngày cuối giữ lại (`2025-01-30`, `2025-01-31`) để Tuần 3 test tự động; tổng dung lượng CSV là **`351.46 MiB`** (`< 5 GB`).
 
-### Danh sách ảnh chụp màn hình & log chạy thực tế (`evidence/w1/`)
+### Danh sách ảnh chụp màn hình & log chạy thực tế (`evidence/week1/`)
 
 | STT | File | Nội dung | Link trên GitHub |
 | :---: | :--- | :--- | :--- |
-| 01 | `cfn_stack.png` | Stack `datalake-foundation` trạng thái `UPDATE_COMPLETE` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/cfn_stack.png |
-| 02 | `cfn_tags.png` | Tag `Project = DataLake-S3-Glue-Athena`, `Owner = 24110013-24110040` trên Stack | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/cfn_tags.png |
-| 03 | `iam_labrole.png` | IAM `LabRole` (`ARN`, `Instance profile ARN`) trên tài khoản Lab (`0567-4580-1691`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/iam_labrole.png |
-| 04 | `kms_key.png` | Khóa KMS `alias/datalake-s3-kms` và Key Policy | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/kms_key.png |
-| 05 | `s3_tags.png` | Thẻ Tag `Project` và `Owner` (`24110013-24110040`) trên S3 Bucket | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/s3_tags.png |
-| 06 | `s3_encryption.png` | Cấu hình S3 Default Encryption `SSE-KMS` + `Bucket Key` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/s3_encryption.png |
-| 07 | `s3_permissions.png` | S3 Block Public Access và Bucket Policy | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/s3_permissions.png |
-| 08 | `athena_wg.png` | Athena Workgroup `datalake-analytics-wg` (`Athena v3`, `SSE_KMS`, `Data scanned limit: 1 GB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/athena_wg.png |
-| 09 | `security_probe.png` | Màn hình CloudShell chạy pass 3 bài test bảo mật S3/KMS | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/security_probe.png |
-| 10 | `dataset_manifest.json` | File thống kê `3,475,204` dòng, `29 + 2` ngày (`351.46 MiB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/dataset_manifest.json |
-| 11 | `dataset_prep_log.txt` | Log chạy `prepare_nyc_taxi_data.py` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w1/dataset_prep_log.txt |
+| 01 | `cfn_stack.png` | Stack `datalake-foundation` trạng thái `UPDATE_COMPLETE` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/cfn_stack.png |
+| 02 | `cfn_tags.png` | Tag `Project = DataLake-S3-Glue-Athena`, `Owner = 24110013-24110040` trên Stack | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/cfn_tags.png |
+| 03 | `iam_labrole.png` | IAM `LabRole` (`ARN`, `Instance profile ARN`) trên tài khoản Lab (`0567-4580-1691`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/iam_labrole.png |
+| 04 | `kms_key.png` | Khóa KMS `alias/datalake-s3-kms` và Key Policy | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/kms_key.png |
+| 05 | `s3_tags.png` | Thẻ Tag `Project` và `Owner` (`24110013-24110040`) trên S3 Bucket | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/s3_tags.png |
+| 06 | `s3_encryption.png` | Cấu hình S3 Default Encryption `SSE-KMS` + `Bucket Key` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/s3_encryption.png |
+| 07 | `s3_permissions.png` | S3 Block Public Access và Bucket Policy | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/s3_permissions.png |
+| 08 | `athena_wg.png` | Athena Workgroup `datalake-analytics-wg` (`Athena v3`, `SSE_KMS`, `Data scanned limit: 1 GB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/athena_wg.png |
+| 09 | `security_probe.png` | Màn hình CloudShell chạy pass 3 bài test bảo mật S3/KMS | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/security_probe.png |
+| 10 | `dataset_manifest.json` | File thống kê `3,475,204` dòng, `29 + 2` ngày (`351.46 MiB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/dataset_manifest.json |
+| 11 | `dataset_prep_log.txt` | Log chạy `prepare_nyc_taxi_data.py` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/dataset_prep_log.txt |
 
 **Các file mã nguồn & thiết kế chính:**
 - Sơ đồ kiến trúc v1: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.png | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.drawio
@@ -202,7 +202,7 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | 08/12 | Xem giới hạn của Learner Lab, vẽ sơ đồ kiến trúc v1 trên draw.io | 3.0 | S3, Glue Crawler, Athena, KMS, Lambda, CloudWatch | `docs/architecture_diagram.drawio`; `docs/architecture_diagram.png` | Ô KMS trên draw.io chỉ hiện khung đỏ trống do sai mã icon, đã sửa từ `kms` sang `key_management_service` và thêm `strokeColor=#ffffff` |
 | 09/12 | Tạo repo GitHub, viết `week1-foundation.yaml`, `verify_week1_security.sh`, `README.md`, `.gitignore`; tạo 4 nhánh `main`, `develop`, `hao`, `nguyen` | 2.5 | CloudFormation, KMS, S3 Bucket Policy, Athena Workgroup | `infrastructure/week1-foundation.yaml`; `scripts/verify_week1_security.sh`; commit `c8d4757` | Push Git bị lỗi 403 vì máy còn lưu tài khoản GitHub cũ nên đã xóa trong Windows Credential Manager; bổ sung thêm rule `DenyWrongKmsKeyUploads` để chặn upload bằng khóa `aws/s3` mặc định |
-| 10/12 | Mở Learner Lab (`us-east-1`), deploy stack `datalake-foundation`, chạy `verify_week1_security.sh` kiểm tra 3 trường hợp upload và chụp 9 ảnh full màn hình | 3.0 | IAM (`LabRole`), CloudFormation, S3, KMS, Athena | `evidence/w1/*.png` (9 ảnh) | Lần deploy đầu chỉ ghi `Owner=24110013` nên đã chạy cập nhật lại stack với `Owner=24110013-24110040` cho đủ cả hai thành viên |
+| 10/12 | Mở Learner Lab (`us-east-1`), deploy stack `datalake-foundation`, chạy `verify_week1_security.sh` kiểm tra 3 trường hợp upload và chụp 9 ảnh full màn hình | 3.0 | IAM (`LabRole`), CloudFormation, S3, KMS, Athena | `evidence/week1/*.png` (9 ảnh) | Lần deploy đầu chỉ ghi `Owner=24110013` nên đã chạy cập nhật lại stack với `Owner=24110013-24110040` cho đủ cả hai thành viên |
 | **Tổng cộng** | | **8.5** | | | |
 
 **Tuần:** 1 (từ ngày 08/12/2026 đến 11/12/2026)  
@@ -211,8 +211,8 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 | Ngày | Công việc đã thực hiện | Số giờ | Dịch vụ / Tài nguyên AWS | Minh chứng (link / tệp) | Vấn đề gặp phải & Cách giải quyết |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | 08/12 | Xem các cột của bộ dữ liệu NYC Yellow Taxi, thống nhất cách chia thư mục ngày `dt=YYYY-MM-DD/` trên S3 và lưu ý mức tính phí tối thiểu 10 MB/query của Athena | 2.5 | S3, Glue Data Catalog, Athena | `docs/architecture_diagram.png`; `README.md` | Các cột mã số và số khách có ô trống (NULL) bị pandas ép sang số thực (`1.0`) và tên khu vực có dấu phẩy dễ làm lệch cột CSV, đã xử lý bằng cách ép kiểu `Int64` và thay dấu phẩy trong file zones |
-| 09/12 | Tải `yellow_tripdata_2025-01.parquet` + `taxi_zone_lookup.csv`, chạy `prepare_nyc_taxi_data.py` tách ra 29 ngày đầu + 2 ngày cuối giữ lại (`351.46 MiB`) | 3.5 | Python local (`pandas`, `pyarrow`), dữ liệu cho S3 `raw/` | `scripts/prepare_nyc_taxi_data.py`; `requirements.txt`; `evidence/w1/dataset_manifest.json`; `evidence/w1/dataset_prep_log.txt` | File gốc có 22 dòng ghi nhầm sang tháng khác nên lọc giữ đúng `3,475,204` dòng của `2025-01`; đồng thời bỏ giới hạn phiên bản cũ trong `requirements.txt` để chạy được với `pandas 3.x` |
-| 10/12 | Vào AWS Console (`us-east-1`) kiểm tra lại mã hóa S3, tag `Project`/`Owner` (`24110013-24110040`), giới hạn 1 GB trên Athena Workgroup, tổng hợp báo cáo rồi tắt Lab | 2.0 | AWS Console (`us-east-1`), S3, KMS, Athena, CloudFormation | `evidence/w1/cfn_tags.png`; `evidence/w1/athena_wg.png`; `README.md` | Kiểm tra thấy các tài nguyên đã nhận đủ tag và bấm End Lab ngay sau khi xong để tiết kiệm ngân sách Lab |
+| 09/12 | Tải `yellow_tripdata_2025-01.parquet` + `taxi_zone_lookup.csv`, chạy `prepare_nyc_taxi_data.py` tách ra 29 ngày đầu + 2 ngày cuối giữ lại (`351.46 MiB`) | 3.5 | Python local (`pandas`, `pyarrow`), dữ liệu cho S3 `raw/` | `scripts/prepare_nyc_taxi_data.py`; `requirements.txt`; `evidence/week1/dataset_manifest.json`; `evidence/week1/dataset_prep_log.txt` | File gốc có 22 dòng ghi nhầm sang tháng khác nên lọc giữ đúng `3,475,204` dòng của `2025-01`; đồng thời bỏ giới hạn phiên bản cũ trong `requirements.txt` để chạy được với `pandas 3.x` |
+| 10/12 | Vào AWS Console (`us-east-1`) kiểm tra lại mã hóa S3, tag `Project`/`Owner` (`24110013-24110040`), giới hạn 1 GB trên Athena Workgroup, tổng hợp báo cáo rồi tắt Lab | 2.0 | AWS Console (`us-east-1`), S3, KMS, Athena, CloudFormation | `evidence/week1/cfn_tags.png`; `evidence/week1/athena_wg.png`; `README.md` | Kiểm tra thấy các tài nguyên đã nhận đủ tag và bấm End Lab ngay sau khi xong để tiết kiệm ngân sách Lab |
 | **Tổng cộng** | | **8.0** | | | |
 
 ---
@@ -245,8 +245,8 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 
 | Thành viên | Nhiệm vụ chính Tuần 2 | Sản phẩm & Minh chứng dự kiến |
 | :--- | :--- | :--- |
-| **Trịnh Văn Phú Hào** (`24110013`) | Upload 29 ngày CSV (`raw/trips/`) và `taxi_zone_lookup.csv` (`raw/zones/`) lên S3 kèm KMS CMK ARN; tạo Glue Database và Glue Crawler (`LabRole`, 2 targets, `CRAWL_NEW_FOLDERS_ONLY`) chạy cập nhật Glue Data Catalog; viết IaC/script cho phần Glue | Dữ liệu `raw/` trên S3, bảng trong Glue Catalog, ảnh chụp vào `evidence/w2/`, commit trên nhánh `hao` |
-| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `CTAS` (Engine v3) tạo 2 bảng Parquet ở `processed/` (không nén & nén Snappy); viết và chạy thử bộ `10+` câu SQL phân tích (`JOIN`, `CTE`, Window Functions, Partition Pruning) lưu vào `sql/`; tổng hợp Worklog Tuần 2 | 2 bảng Parquet trong `processed/`, thư mục `sql/` có 10+ truy vấn chạy thành công, ảnh chụp Athena vào `evidence/w2/`, commit trên nhánh `nguyen` |
+| **Trịnh Văn Phú Hào** (`24110013`) | Upload 29 ngày CSV (`raw/trips/`) và `taxi_zone_lookup.csv` (`raw/zones/`) lên S3 kèm KMS CMK ARN; tạo Glue Database và Glue Crawler (`LabRole`, 2 targets, `CRAWL_NEW_FOLDERS_ONLY`) chạy cập nhật Glue Data Catalog; viết IaC/script cho phần Glue | Dữ liệu `raw/` trên S3, bảng trong Glue Catalog, ảnh chụp vào `evidence/week2/`, commit trên nhánh `hao` |
+| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `CTAS` (Engine v3) tạo 2 bảng Parquet ở `processed/` (không nén & nén Snappy); viết và chạy thử bộ `10+` câu SQL phân tích (`JOIN`, `CTE`, Window Functions, Partition Pruning) lưu vào `sql/`; tổng hợp Worklog Tuần 2 | 2 bảng Parquet trong `processed/`, thư mục `sql/` có 10+ truy vấn chạy thành công, ảnh chụp Athena vào `evidence/week2/`, commit trên nhánh `nguyen` |
 
 
 ---
@@ -291,7 +291,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
      --tags Project=DataLake-S3-Glue-Athena Owner=24110013-24110040
    aws glue start-crawler --region us-east-1 --name nyc-taxi-raw-crawler
    ```
-3. **Chuyển đổi Parquet (`DDL + INSERT INTO`) & chạy benchmark `10+` câu SQL:** Chạy [`sql/00_ctas_parquet.sql`](sql/00_ctas_parquet.sql) trên Athena Workgroup `datalake-analytics-wg`, sau đó chạy [`scripts/benchmark_athena_week2.py`](scripts/benchmark_athena_week2.py) để xuất bảng kết quả vào `evidence/w2/benchmark_results.csv` và tổng hợp trong [`docs/REPORT_WEEK2.md`](docs/REPORT_WEEK2.md).
+3. **Chuyển đổi Parquet (`DDL + INSERT INTO`) & chạy benchmark `10+` câu SQL:** Chạy [`sql/00_ctas_parquet.sql`](sql/00_ctas_parquet.sql) trên Athena Workgroup `datalake-analytics-wg`, sau đó chạy [`scripts/benchmark_athena_week2.py`](scripts/benchmark_athena_week2.py) để xuất bảng kết quả vào `evidence/week2/benchmark_results.csv` và tổng hợp trong [`docs/REPORT_WEEK2.md`](docs/REPORT_WEEK2.md).
 
 ### 8.3. Tóm tắt kết quả Tuần 2
 
@@ -301,7 +301,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 | Glue Database `datalake_nyc_taxi_db` & Crawler `nyc-taxi-raw-crawler` | **Hoàn tất** | Stack `datalake-glue` `CREATE_COMPLETE`; Crawler chạy `42 s` (`0.121` DPU-hours) tạo `trips` (`29` partitions) & `zones` |
 | Bảng Parquet `NONE` (`92.40 MiB`) & `SNAPPY` (`69.13 MiB`) | **Hoàn tất** | Đủ `3,208,359` dòng / `29` ngày trên cả 3 lớp (`-71.53%` & `-78.70%` dung lượng so với CSV) |
 | Bộ 16 câu SQL đối chứng & phân tích (`benchmark_results.csv`) | **Hoàn tất** | `16/16` `SUCCEEDED`; full scan giảm `324.53 → 11.48 MiB` (`-96.46%`), lọc 1 ngày Snappy quét `0.491 MiB` (`-99.85%`) |
-| Ảnh chụp `evidence/w2/*.png`, Worklog & AI Declaration | **Hoàn tất** | Đủ `8/8` ảnh + `benchmark_results.csv`; `WORKLOG_WEEK2.md` (`Hào: 8.5h`, `Nguyên: 8.5h`) |
+| Ảnh chụp `evidence/week2/*.png`, Worklog & AI Declaration | **Hoàn tất** | Đủ `8/8` ảnh + `benchmark_results.csv`; `WORKLOG_WEEK2.md` (`Hào: 8.5h`, `Nguyên: 8.5h`) |
 
 **Thay đổi thực tế so với dự kiến ban đầu (Mục 7):**
 - **Đổi `CTAS` sang `CREATE EXTERNAL TABLE + INSERT INTO`:** Workgroup `datalake-analytics-wg` bật `EnforceWorkGroupConfiguration: true` nên Athena chặn `external_location` trong `CTAS` (nếu bỏ thì dữ liệu rơi vào `athena-results/` sẽ bị Lifecycle xóa sau 14 ngày). Dùng `CREATE EXTERNAL TABLE` trỏ thẳng `processed/` + `INSERT INTO` giải quyết được mà vẫn giữ khóa `1 GB` & `SSE-KMS`.
@@ -312,5 +312,5 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 
 | Thành viên | Nhiệm vụ chính Tuần 3 | Sản phẩm & Minh chứng dự kiến |
 | :--- | :--- | :--- |
-| **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không ghi cứng secret) & gắn S3 Event; upload `2` ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script dựng lại hệ thống & xem Cost Explorer *(không dùng EC2/VPC nên không phát sinh SG)* | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer vào `evidence/w3/`, commit nhánh `hao` |
-| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `INSERT INTO` nạp `2` ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) giữ mã hóa `SSE-KMS`; viết luật Glue Data Quality (`DQDL`) và SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh kết quả DQDL & Athena vào `evidence/w3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |
+| **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không ghi cứng secret) & gắn S3 Event; upload `2` ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script dựng lại hệ thống & xem Cost Explorer *(không dùng EC2/VPC nên không phát sinh SG)* | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer vào `evidence/week3/`, commit nhánh `hao` |
+| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `INSERT INTO` nạp `2` ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) giữ mã hóa `SSE-KMS`; viết luật Glue Data Quality (`DQDL`) và SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh kết quả DQDL & Athena vào `evidence/week3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |
