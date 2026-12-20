@@ -1,0 +1,18 @@
+# AWS Glue Data Quality (DQDL) Ruleset for datalake_nyc_taxi_db.trips_parquet_snappy
+# Dán nội dung Rules = [...] vào Glue Console -> Data Catalog -> Tables -> trips_parquet_snappy -> Data quality
+
+Rules = [
+    RowCount = 3475204,
+    ColumnCount = 21,
+    IsComplete "dt",
+    IsComplete "tpep_pickup_datetime",
+    IsComplete "tpep_dropoff_datetime",
+    IsComplete "pulocationid",
+    IsComplete "dolocationid",
+    ColumnValues "vendorid" in [1, 2, 6, 7],
+    ColumnValues "trip_distance" >= 0 with threshold >= 0.99,
+    ColumnValues "fare_amount" >= 0 with threshold >= 0.95,
+    ColumnValues "total_amount" >= 0 with threshold >= 0.95,
+    ColumnValues "passenger_count" > 0 with threshold >= 0.80,
+    CustomSql "SELECT COUNT(*) FROM primary WHERE tpep_dropoff_datetime < tpep_pickup_datetime" <= 100
+]
