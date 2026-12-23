@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--output-csv",
-        default="evidence/w2/benchmark_results.csv",
+        default="evidence/week2/benchmark_results.csv",
         help="Đường dẫn lưu kết quả thống kê CSV",
     )
     parser.add_argument("--poll-seconds", type=float, default=1.5, help="Chu kỳ kiểm tra trạng thái query")

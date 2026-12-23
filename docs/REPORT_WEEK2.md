@@ -62,7 +62,7 @@ aws glue get-crawler --region us-east-1 --name nyc-taxi-raw-crawler \
   --workgroup datalake-analytics-wg \
   --database datalake_nyc_taxi_db \
   --sql-file sql/01_analytics_queries.sql \
-  --output-csv evidence/w2/benchmark_results.csv
+  --output-csv evidence/week2/benchmark_results.csv
 ```
 
 ---
@@ -105,21 +105,21 @@ Nhìn từ số liệu đo thực tế: chuyển từ CSV sang Parquet Snappy gi
 | `Q09` | Chuyến đi sân bay trong tuần cao điểm (`13/01 – 19/01`) | Quét `3.93 MiB` (`1.53 s`): `JFK Airport` `29,744` chuyến (`$2,153,070.54`), `LaGuardia Airport` `19,245` chuyến (`$1,248,079.08`) |
 | `Q10` | Xếp hạng doanh thu theo `VendorID` & đếm dòng bất thường | Quét `19.42 MiB` (`1.21 s`): `VendorID=2` đứng đầu doanh thu hằng ngày; ngày `20/01` có `5,445` dòng bất thường để Tuần 3 đưa vào kiểm tra Data Quality |
 
-### 3.4. Danh sách ảnh chụp & file minh chứng (`evidence/w2/`)
+### 3.4. Danh sách ảnh chụp & file minh chứng (`evidence/week2/`)
 
 Mỗi ảnh chụp full màn hình AWS Console đều giữ nguyên thanh tiêu đề hiển thị rõ **Account ID (`0567-4580-1691`)**, **Region (`us-east-1`)** và **đồng hồ ngày giờ** trên máy.
 
 | STT | File | Nội dung | Link trên GitHub |
 | :---: | :--- | :--- | :--- |
-| 01 | `s3_raw_partitions.png` | S3 `raw/trips/` (`29` ngày `dt=...`) và `raw/zones/` có mã hóa `SSE-KMS` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/s3_raw_partitions.png |
-| 02 | `cfn_glue_stack.png` | Stack `datalake-glue` trạng thái `CREATE_COMPLETE` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/cfn_glue_stack.png |
-| 03 | `glue_crawler_run.png` | Crawler `nyc-taxi-raw-crawler` chạy xong (`Completed`, `42 s`, `0.121` DPU-hours) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/glue_crawler_run.png |
-| 04 | `glue_catalog_tables.png` | 2 bảng `trips` (`29` partitions) và `zones` trong Glue Catalog | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/glue_catalog_tables.png |
-| 05 | `athena_ctas_parquet.png` | Lịch sử `INSERT INTO` tạo 2 bảng Parquet (`NONE` & `SNAPPY`) `Completed` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/athena_ctas_parquet.png |
-| 06 | `s3_processed_sizes.png` | S3 Calculate total size `processed/`: `parquet_snappy/` (`69.1 MB`) & `parquet_uncompressed/` (`92.4 MB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/s3_processed_sizes.png |
-| 07 | `athena_row_check.png` | Kết quả đếm `3,208,359` dòng / `29` ngày khớp cả 3 lớp (`raw_csv`, `parquet_uncompressed`, `parquet_snappy`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/athena_row_check.png |
-| 08 | `athena_queries_sample.png` | Ảnh chạy mẫu câu SQL phân tích (`Q05` CTE + Window Function) trên Athena | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/athena_queries_sample.png |
-| 09 | `benchmark_results.csv` | Kết quả `Data scanned`, `Billed` và thời gian chạy 16 câu SQL xuất từ script | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/w2/benchmark_results.csv |
+| 01 | `s3_raw_partitions.png` | S3 `raw/trips/` (`29` ngày `dt=...`) và `raw/zones/` có mã hóa `SSE-KMS` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/s3_raw_partitions.png |
+| 02 | `cfn_glue_stack.png` | Stack `datalake-glue` trạng thái `CREATE_COMPLETE` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/cfn_glue_stack.png |
+| 03 | `glue_crawler_run.png` | Crawler `nyc-taxi-raw-crawler` chạy xong (`Completed`, `42 s`, `0.121` DPU-hours) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/glue_crawler_run.png |
+| 04 | `glue_catalog_tables.png` | 2 bảng `trips` (`29` partitions) và `zones` trong Glue Catalog | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/glue_catalog_tables.png |
+| 05 | `athena_ctas_parquet.png` | Lịch sử `INSERT INTO` tạo 2 bảng Parquet (`NONE` & `SNAPPY`) `Completed` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/athena_ctas_parquet.png |
+| 06 | `s3_processed_sizes.png` | S3 Calculate total size `processed/`: `parquet_snappy/` (`69.1 MB`) & `parquet_uncompressed/` (`92.4 MB`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/s3_processed_sizes.png |
+| 07 | `athena_row_check.png` | Kết quả đếm `3,208,359` dòng / `29` ngày khớp cả 3 lớp (`raw_csv`, `parquet_uncompressed`, `parquet_snappy`) | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/athena_row_check.png |
+| 08 | `athena_queries_sample.png` | Ảnh chạy mẫu câu SQL phân tích (`Q05` CTE + Window Function) trên Athena | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/athena_queries_sample.png |
+| 09 | `benchmark_results.csv` | Kết quả `Data scanned`, `Billed` và thời gian chạy 16 câu SQL xuất từ script | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week2/benchmark_results.csv |
 
 **Các file mã nguồn & SQL Tuần 2:**
 - CloudFormation Glue & Script upload: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/infrastructure/week2-glue.yaml | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/scripts/upload_week2_raw.sh
@@ -142,5 +142,13 @@ Mỗi ảnh chụp full màn hình AWS Console đều giữ nguyên thanh tiêu 
 
 | Thành viên | Nhiệm vụ chính Tuần 3 | Sản phẩm & Minh chứng dự kiến |
 | :--- | :--- | :--- |
-| **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không chứa secret) & gắn S3 Event; upload 2 ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script chạy lại toàn bộ hệ thống & xem Cost Explorer | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer (rõ Account ID, Region, giờ) vào `evidence/w3/`, commit nhánh `hao` |
-| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy `INSERT INTO` nạp 2 ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) vẫn đảm bảo mã hóa `SSE-KMS`; chạy Glue Data Quality (`DQDL`) & viết SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh DQDL & Athena (rõ Account ID, Region, giờ) vào `evidence/w3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |
+| **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không chứa secret) & gắn S3 Event; upload 2 ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script chạy lại toàn bộ hệ thống & xem Cost Explorer | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer (rõ Account ID, Region, giờ) vào `evidence/week3/`, commit nhánh `hao` |
+| **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy `INSERT INTO` nạp 2 ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) vẫn đảm bảo mã hóa `SSE-KMS`; chạy Glue Data Quality (`DQDL`) & viết SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh DQDL & Athena (rõ Account ID, Region, giờ) vào `evidence/week3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |
+
+---
+
+## 6. Ghi chú xử lý nhận xét GVHD (Tuần 1 & Tuần 2)
+
+- **Thống nhất naming minh chứng:** Đã đổi tên `evidence/w1/` → `evidence/week1/`, `evidence/w2/` → `evidence/week2/` (bằng `git mv`, giữ nguyên lịch sử commit cũ `c8d4757`, `2589181`, `04b868d`) và tạo sẵn `evidence/week3/` dùng thống nhất đến tuần cuối. Toàn bộ đường dẫn trong báo cáo, worklog và script đã cập nhật đồng bộ.
+- **Nhịp commit Tuần 3:** Sẽ chia commit tối thiểu `3` ngày khác nhau trong khung `19/12–25/12/2026` theo đúng tiến độ làm việc thật (xem [`docs/REPORT_WEEK3.md`](REPORT_WEEK3.md)).
+- **Số giờ thực tế:** Tiếp tục ghi rõ số giờ từng thành viên và worklog theo ngày ngay đầu báo cáo website.

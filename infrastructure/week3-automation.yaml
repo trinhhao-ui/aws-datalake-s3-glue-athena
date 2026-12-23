@@ -1,0 +1,227 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Week 3 stack: Lambda trigger for Glue Crawler, CloudWatch Error Alarm,
+  and CloudWatch Dashboard (Lambda/Athena metrics + CSV vs Parquet cost comparison table).
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: DataLake-S3-Glue-Athena
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Project
+  OwnerName:
+    Type: String
+    Default: '24110013-24110040'
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Owner (Student ID)
+  BucketName:
+    Type: String
+    Default: datalake-nyc-taxi-24110013-us-east-1
+    AllowedPattern: '^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$'
+    Description: Existing S3 Data Lake bucket name from Week 1
+  CrawlerName:
+    Type: String
+    Default: nyc-taxi-raw-crawler
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+    Description: Existing Glue Crawler name from Week 2
+  AthenaWorkGroupName:
+    Type: String
+    Default: datalake-analytics-wg
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Existing Athena WorkGroup name from Week 1
+  LambdaFunctionName:
+    Type: String
+    Default: nyc-taxi-trigger-crawler
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+    Description: Lambda function name triggered by S3 ObjectCreated events
+  DashboardName:
+    Type: String
+    Default: datalake-nyc-taxi-dashboard
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+    Description: CloudWatch Dashboard name
+
+Resources:
+  TriggerCrawlerLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref LambdaFunctionName
+      Description: Trigger Glue Crawler when new CSV files land in raw/trips/ (SSE-KMS bucket)
+      Runtime: python3.11
+      Handler: index.handler
+      Role: !Sub 'arn:aws:iam::${AWS::AccountId}:role/LabRole'
+      Timeout: 30
+      MemorySize: 128
+      Environment:
+        Variables:
+          CRAWLER_NAME: !Ref CrawlerName
+          EXPECTED_PREFIX: raw/trips/
+          EXPECTED_SUFFIX: .csv
+      Code:
+        ZipFile: |
+          import json
+          import logging
+          import os
+          import urllib.parse
+
+          import boto3
+          from botocore.exceptions import ClientError
+
+          logger = logging.getLogger()
+          logger.setLevel(logging.INFO)
+
+          CRAWLER_NAME = os.environ.get("CRAWLER_NAME", "nyc-taxi-raw-crawler")
+          EXPECTED_PREFIX = os.environ.get("EXPECTED_PREFIX", "raw/trips/")
+          EXPECTED_SUFFIX = os.environ.get("EXPECTED_SUFFIX", ".csv")
+
+          glue_client = boto3.client("glue")
+
+
+          def handler(event, context):
+              matched_keys = []
+              for record in event.get("Records", []):
+                  raw_key = record.get("s3", {}).get("object", {}).get("key", "")
+                  key = urllib.parse.unquote_plus(raw_key)
+                  if key.startswith(EXPECTED_PREFIX) and key.endswith(EXPECTED_SUFFIX):
+                      matched_keys.append(key)
+
+              if not matched_keys:
+                  logger.info("No matching keys for prefix=%s suffix=%s", EXPECTED_PREFIX, EXPECTED_SUFFIX)
+                  return {"status": "skipped", "matched_keys": []}
+
+              logger.info("Matched %d object(s): %s", len(matched_keys), matched_keys)
+              try:
+                  glue_client.start_crawler(Name=CRAWLER_NAME)
+                  logger.info("Started Glue Crawler: %s", CRAWLER_NAME)
+                  return {"status": "started", "crawler": CRAWLER_NAME, "matched_keys": matched_keys}
+              except ClientError as exc:
+                  code = exc.response.get("Error", {}).get("Code", "")
+                  if code == "CrawlerRunningException":
+                      logger.info("Crawler %s already running; ignoring.", CRAWLER_NAME)
+                      return {"status": "already_running", "crawler": CRAWLER_NAME, "matched_keys": matched_keys}
+                  logger.error("Failed to start crawler: %s", json.dumps(exc.response, default=str))
+                  raise
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerName
+
+  AllowS3InvokeLambda:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref TriggerCrawlerLambda
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub 'arn:aws:s3:::${BucketName}'
+
+  LambdaErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${LambdaFunctionName}-errors'
+      AlarmDescription: Alert when nyc-taxi-trigger-crawler Lambda records any error
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref TriggerCrawlerLambda
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerName
+
+  DataLakeDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Ref DashboardName
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "text",
+              "x": 0,
+              "y": 0,
+              "width": 24,
+              "height": 6,
+              "properties": {
+                "markdown": "## Data Lake Cost Benchmark: CSV vs Parquet (source: `evidence/week2/benchmark_results.csv`)\n| Query | Kịch bản | Scanned (MiB) | Billed (MiB, min 10) | Giảm quét vs CSV full | Exec (ms) | Chi phí (USD) | Giảm chi phí |\n| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| `Q00a_csv_full_scan` | CSV Full Scan | 324.533 | 324.53 | 0.00% | 1,675 | $0.001547 | 0.00% |\n| `Q00b_parquet_uncomp_full_scan` | Parquet NONE Full Scan | 13.060 | 13.06 | -95.98% | 1,364 | $0.000062 | -95.99% |\n| `Q00c_parquet_snappy_full_scan` | Parquet SNAPPY Full Scan | 11.479 | 11.48 | -96.46% | 1,114 | $0.000055 | -96.44% |\n| `Q00d_csv_partition_1day` | CSV 1-Day Partition | 14.023 | 14.02 | -95.68% | 952 | $0.000067 | -95.67% |\n| `Q00e_parquet_uncomp_partition_1day` | Parquet NONE 1-Day Partition | 0.551 | 10.00 | -99.83% | 637 | $0.000048 | -96.90% |\n| `Q00f_parquet_snappy_partition_1day` | Parquet SNAPPY 1-Day Partition | 0.491 | 10.00 | -99.85% | 590 | $0.000048 | -96.90% |\n\n*Đơn giá Athena: $5.00/TB (tối thiểu 10 MB/query). Lưu trữ S3: CSV `324.53 MiB` vs Parquet NONE `92.40 MiB` (-71.53%) vs Parquet SNAPPY `69.13 MiB` (-78.70%).*"
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "Lambda Invocations & Errors (nyc-taxi-trigger-crawler)",
+                "region": "${AWS::Region}",
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  [ "AWS/Lambda", "Invocations", "FunctionName", "${LambdaFunctionName}", { "label": "Invocations" } ],
+                  [ ".", "Errors", ".", ".", { "label": "Errors", "color": "#d62728" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "Lambda Duration (ms)",
+                "region": "${AWS::Region}",
+                "stat": "Average",
+                "period": 300,
+                "metrics": [
+                  [ "AWS/Lambda", "Duration", "FunctionName", "${LambdaFunctionName}", { "label": "Avg Duration (ms)" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 12,
+              "width": 24,
+              "height": 6,
+              "properties": {
+                "title": "Athena ProcessedBytes (WorkGroup: ${AthenaWorkGroupName})",
+                "region": "${AWS::Region}",
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  [ "AWS/Athena", "ProcessedBytes", "WorkGroup", "${AthenaWorkGroupName}", { "label": "ProcessedBytes" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false
+              }
+            }
+          ]
+        }
+
+Outputs:
+  LambdaFunctionArnOut:
+    Description: Lambda ARN for S3 bucket notification configuration
+    Value: !GetAtt TriggerCrawlerLambda.Arn
+  LambdaFunctionNameOut:
+    Description: Lambda function name
+    Value: !Ref TriggerCrawlerLambda
+  AlarmNameOut:
+    Description: CloudWatch Alarm name
+    Value: !Ref LambdaErrorAlarm
+  DashboardNameOut:
+    Description: CloudWatch Dashboard name
+    Value: !Ref DataLakeDashboard
