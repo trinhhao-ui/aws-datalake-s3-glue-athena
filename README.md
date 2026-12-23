@@ -6,7 +6,7 @@
 - **Nhóm thực hiện:**
   - Sinh viên 1: Trịnh Văn Phú Hào – MSSV: `24110013`
   - Sinh viên 2: Lê Đàm Nguyên – MSSV: `24110040` (Nhóm trưởng)
-- **Thời gian thực hiện:** 08/12/2026 – 05/01/2027 (Tuần 1: `08/12/2026 – 11/12/2026` · Tuần 2: `12/12/2026 – 18/12/2026`)
+- **Thời gian thực hiện:** 08/12/2026 – 05/01/2027 (Tuần 1: `08/12/2026 – 11/12/2026` · Tuần 2: `12/12/2026 – 18/12/2026` · Tuần 3: `19/12/2026 – 25/12/2026`)
 - **GitHub Repo:** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena
 - **Lịch sử commit (`main`):** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/commits/main/
 
@@ -87,7 +87,7 @@ aws-datalake-s3-glue-athena/
 │   ├── prepare_nyc_taxi_data.py      # Tách file Parquet NYC Taxi ra CSV theo ngày + 2 ngày giữ lại
 │   └── verify_week1_security.sh      # Script test 3 trường hợp upload S3/KMS trên CloudShell
 └── evidence/
-    └── w1/                           # 9 ảnh chụp màn hình AWS + file thống kê & log cắt dữ liệu
+    └── week1/                        # 9 ảnh chụp màn hình AWS + file thống kê & log cắt dữ liệu
 ```
 
 ---
@@ -273,7 +273,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 │   ├── 00_ctas_parquet.sql           # Tạo 2 bảng Parquet (NONE & SNAPPY) và đối chiếu 3,208,359 dòng
 │   └── 01_analytics_queries.sql      # 6 câu đối chứng CSV/Parquet + 10 câu SQL phân tích NYC Taxi
 └── evidence/
-    └── w2/                           # Ảnh chụp màn hình AWS Console & benchmark_results.csv Tuần 2
+    └── week2/                        # Ảnh chụp màn hình AWS Console & benchmark_results.csv Tuần 2
 ```
 
 ### 8.2. Quy trình triển khai Tuần 2
@@ -314,3 +314,65 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 | :--- | :--- | :--- |
 | **Trịnh Văn Phú Hào** (`24110013`) | Viết file YAML (`week3-automation.yaml`), code Lambda (`LabRole`, không ghi cứng secret) & gắn S3 Event; upload `2` ngày holdout (`2025-01-30`, `2025-01-31`) test chạy tự động; dựng CloudWatch Dashboard + Alarm; viết script dựng lại hệ thống & xem Cost Explorer *(không dùng EC2/VPC nên không phát sinh SG)* | File YAML/code Lambda, script dựng lại hệ thống, ảnh Dashboard/Alarm/Logs & Cost Explorer vào `evidence/week3/`, commit nhánh `hao` |
 | **Lê Đàm Nguyên** (`24110040` – Nhóm trưởng) | Chạy Athena `INSERT INTO` nạp `2` ngày mới vào Parquet Snappy (đếm đủ `3,475,204` dòng / `31` ngày) giữ mã hóa `SSE-KMS`; viết luật Glue Data Quality (`DQDL`) và SQL kiểm lỗi đối chiếu; tổng hợp báo cáo & `WORKLOG_WEEK3.md` | Câu SQL `INSERT INTO` & kiểm lỗi trong `sql/`, ảnh kết quả DQDL & Athena vào `evidence/week3/`, báo cáo & Worklog Tuần 3, commit nhánh `nguyen` |
+
+---
+
+## 9. Báo cáo Tuần 3 (`19/12/2026 – 25/12/2026`) & Kế hoạch Tuần 4
+
+- **Số giờ thực tế Tuần 3:** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.5` giờ**
+- **Báo cáo chi tiết Tuần 3:** [`docs/REPORT_WEEK3.md`](docs/REPORT_WEEK3.md)
+- **Nhật ký công việc Tuần 3 (Phụ lục A):** [`docs/WORKLOG_WEEK3.md`](docs/WORKLOG_WEEK3.md)
+- **Khai báo sử dụng AI (Phụ lục B – cập nhật đến Tuần 3):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
+
+### 9.1. Thành phần bổ sung ở Tuần 3
+
+```text
+├── docs/
+│   ├── REPORT_WEEK3.md               # Báo cáo Tuần 3 (tự động hóa, DQDL, Dashboard) & Kế hoạch Tuần 4
+│   └── WORKLOG_WEEK3.md              # Bản tách Nhật ký công việc Tuần 3 (Phụ lục A)
+├── infrastructure/
+│   └── week3-automation.yaml         # CloudFormation tạo Lambda trigger, Permission, Alarm & CloudWatch Dashboard
+├── scripts/
+│   ├── lambda_trigger_crawler.py     # Mã nguồn Lambda (Python 3.11, LabRole, bắt CrawlerRunningException)
+│   ├── upload_week3_incremental.sh   # Upload 2 ngày holdout (2025-01-30, 2025-01-31) kèm KMS CMK
+│   ├── rebuild_all.sh                # Script dựng lại toàn bộ hạ tầng Tuần 1 → Tuần 3
+│   └── generate_cost_comparison_md.py # Kiểm chứng & sinh bảng so sánh chi phí CSV vs Parquet
+├── sql/
+│   ├── 02_week3_incremental_and_dq.sql # INSERT INTO 2 ngày holdout & SQL kiểm lỗi đối chiếu (DQ_SUMMARY)
+│   └── dqdl_trips_ruleset.dqdl       # Bộ 13 luật AWS Glue Data Quality (DQDL) cho trips_parquet_snappy
+└── evidence/
+    └── week3/                        # Ảnh chụp màn hình AWS Console (Lambda, Glue, DQDL, Dashboard, Alarm, Cost Explorer)
+```
+
+### 9.2. Tóm tắt kết quả Tuần 3
+
+| Hạng mục | Trạng thái | Kết quả thực tế |
+| :--- | :---: | :--- |
+| Luồng tự động S3 Event → Lambda → Glue Crawler | **Hoàn tất** | Stack `datalake-automation` `CREATE_COMPLETE`; Lambda `Invocations: 2`, `Errors: 0` (bắt `CrawlerRunningException` an toàn), Glue Crawler đủ `31` partitions |
+| Nạp tăng trưởng 2 ngày holdout vào Parquet Snappy | **Hoàn tất** | `INSERT INTO` quét `26.659 MiB`; khớp 100% **`3,475,204` dòng / `31` ngày** giữa `raw_csv` và `trips_parquet_snappy` |
+| Glue Data Quality (`DQDL`) & SQL kiểm lỗi | **Hoàn tất** | `DQ score 69%` (`9/13 PASS`, `4/13 FAIL` do lỗi thật trong dữ liệu gốc NYC Taxi); khớp hoàn toàn với `DQ_SUMMARY` trên Athena |
+| CloudWatch Dashboard (`1w`), Alarm & Cost Explorer | **Hoàn tất** | Dashboard nhúng bảng chi phí CSV vs Parquet (`Q00a`–`Q00f`) + metric Lambda; Alarm `Errors > 0` trạng thái **`OK`**; chi phí tích lũy `Dec 2026`: **`$0.60`** / `$50` |
+| Bảo mật (`SSE-KMS`, `LabRole`, SG) & Chuẩn hóa minh chứng | **Hoàn tất** | Không hardcode secret; `SG = N/A` (100% Serverless); chuẩn hóa `evidence/week1..week3` bằng `git mv` (`71a00db`) |
+
+### 9.3. Dựng lại toàn bộ hệ thống & Dọn dẹp đủ 3 Stack
+
+- **Dựng lại tự động từ Tuần 1 → Tuần 3:**
+  ```bash
+  bash scripts/rebuild_all.sh us-east-1
+  ```
+- **Xóa sạch toàn bộ tài nguyên (đúng thứ tự phụ thuộc để không lỗi `DELETE_FAILED`):**
+  ```bash
+  aws cloudformation delete-stack --region us-east-1 --stack-name datalake-automation
+  aws cloudformation wait stack-delete-complete --region us-east-1 --stack-name datalake-automation
+
+  aws cloudformation delete-stack --region us-east-1 --stack-name datalake-glue
+  aws cloudformation wait stack-delete-complete --region us-east-1 --stack-name datalake-glue
+
+  aws s3 rm s3://datalake-nyc-taxi-24110013-us-east-1 --recursive
+  aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundation
+  aws cloudformation wait stack-delete-complete --region us-east-1 --stack-name datalake-foundation
+  ```
+
+### 9.4. Kế hoạch Tuần 4 (`26/12/2026 – 01/01/2027`)
+
+Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explorer theo tag, dọn tài nguyên, hoàn thiện `FINAL_REPORT` (`15–30` trang) và video demo `≤ 10` phút xem tại [`docs/REPORT_WEEK3.md` (Mục 7)](docs/REPORT_WEEK3.md#7-kế-hoạch-tuần-4-26122026--01012027--theo-checklist-môn-học).
