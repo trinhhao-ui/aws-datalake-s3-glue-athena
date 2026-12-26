@@ -358,7 +358,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 
 - **Dựng lại tự động từ Tuần 1 → Tuần 3:**
   ```bash
-  bash scripts/rebuild_all.sh us-east-1
+  bash scripts/rebuild_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1
   ```
 - **Xóa sạch toàn bộ tài nguyên (đúng thứ tự phụ thuộc để không lỗi `DELETE_FAILED`):**
   ```bash
