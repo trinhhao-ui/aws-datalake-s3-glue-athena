@@ -151,4 +151,4 @@ Mỗi ảnh chụp full màn hình AWS Console đều giữ nguyên thanh tiêu 
 
 - **Thống nhất naming minh chứng:** Đã đổi tên `evidence/w1/` → `evidence/week1/`, `evidence/w2/` → `evidence/week2/` (bằng `git mv`, giữ nguyên lịch sử commit cũ `c8d4757`, `2589181`, `04b868d`) và tạo sẵn `evidence/week3/` dùng thống nhất đến tuần cuối. Toàn bộ đường dẫn trong báo cáo, worklog và script đã cập nhật đồng bộ.
 - **Nhịp commit Tuần 3:** Sẽ chia commit tối thiểu `3` ngày khác nhau trong khung `19/12–25/12/2026` theo đúng tiến độ làm việc thật (xem [`docs/REPORT_WEEK3.md`](REPORT_WEEK3.md)).
-- **Số giờ thực tế:** Tiếp tục ghi rõ số giờ từng thành viên và worklog theo ngày ngay đầu báo cáo website.
+- **Số giờ thực tế:** Tiếp tục ghi rõ số giờ từng thành viên và worklog theo ngày ngay đầu báo cáo.

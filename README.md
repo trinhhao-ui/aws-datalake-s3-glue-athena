@@ -14,7 +14,7 @@
 
 ## 1. Kiến trúc hệ thống & Dịch vụ AWS lựa chọn
 
-![Sơ đồ kiến trúc v1](https://raw.githubusercontent.com/trinhhao-ui/aws-datalake-s3-glue-athena/main/docs/architecture_diagram.png)
+![Sơ đồ kiến trúc hệ thống](docs/architecture_diagram.png)
 
 Đề tài xây dựng Data Lake phân vùng theo ngày trên **AWS Academy Learner Lab** (`Account ID: 0567-4580-1691`, region `us-east-1`, dùng `LabRole` có sẵn, tổng dữ liệu dưới `5 GB`). Toàn bộ dữ liệu nằm trên một S3 bucket (`datalake-nyc-taxi-24110013-us-east-1`) chia làm 3 vùng: `raw/` lưu dữ liệu CSV gốc, `processed/` lưu dữ liệu Parquet tối ưu truy vấn, và `athena-results/` lưu kết quả chạy SQL.
 
@@ -74,11 +74,11 @@ Repo chia 4 nhánh làm việc: `main`, `develop`, `hao`, `nguyen` (thành viên
 ```text
 aws-datalake-s3-glue-athena/
 ├── .gitignore                        # Chặn đẩy nhầm key (.pem/.ppk), .aws/ và file dữ liệu lớn
-├── README.md                         # Tài liệu tổng hợp Tuần 1 (kiến trúc, hướng dẫn, minh chứng, worklog, AI)
-├── requirements.txt                  # Thư viện Python cho script cắt dữ liệu
+├── README.md                         # Tài liệu tổng hợp dự án (kiến trúc, hướng dẫn, minh chứng, tiến độ Tuần 1–4)
+├── requirements.txt                  # Thư viện Python cho các script local
 ├── docs/
-│   ├── architecture_diagram.drawio   # File gốc sơ đồ kiến trúc v1 trên draw.io
-│   ├── architecture_diagram.png      # Ảnh PNG sơ đồ kiến trúc v1
+│   ├── architecture_diagram.drawio   # File gốc sơ đồ kiến trúc trên draw.io
+│   ├── architecture_diagram.png      # Ảnh PNG sơ đồ kiến trúc hệ thống
 │   ├── WORKLOG_WEEK1.md              # Bản tách Nhật ký công việc Tuần 1 (Phụ lục A)
 │   └── AI_USAGE_DECLARATION.md       # Bản tách Khai báo sử dụng AI (Phụ lục B)
 ├── infrastructure/
@@ -148,9 +148,9 @@ python scripts/prepare_nyc_taxi_data.py \
   --holdout-days 2
 ```
 
-### 3.4. Xóa tài nguyên khi cần dọn dẹp
+### 3.4. Xóa tài nguyên khi cần dọn dẹp (riêng stack Tuần 1)
 
-Phải xóa hết file bên trong S3 bucket trước rồi mới xóa CloudFormation stack (nếu bucket còn file thì S3 không cho xóa và báo `DELETE_FAILED`). Khi stack xóa xong, khóa KMS chuyển sang chờ hủy 7 ngày (`PendingDeletion`) và ngừng tính phí:
+Phải xóa hết file bên trong S3 bucket trước rồi mới xóa CloudFormation stack (nếu bucket còn file thì S3 không cho xóa và báo `DELETE_FAILED`). Khi stack xóa xong, khóa KMS chuyển sang chờ hủy 7 ngày (`PendingDeletion`) và ngừng tính phí. *(Để dọn sạch cả 3 stack cuối kỳ, xem Mục 10.3 dùng `scripts/cleanup_all.sh`.)*
 
 ```bash
 aws s3 rm s3://datalake-nyc-taxi-24110013-us-east-1 --recursive
@@ -187,7 +187,7 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 | 11 | `dataset_prep_log.txt` | Log chạy `prepare_nyc_taxi_data.py` | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/evidence/week1/dataset_prep_log.txt |
 
 **Các file mã nguồn & thiết kế chính:**
-- Sơ đồ kiến trúc v1: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.png | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.drawio
+- Sơ đồ kiến trúc hệ thống: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.png | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/docs/architecture_diagram.drawio
 - CloudFormation Tuần 1: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/infrastructure/week1-foundation.yaml
 - Script test bảo mật & tách dữ liệu: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/scripts/verify_week1_security.sh | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/blob/main/scripts/prepare_nyc_taxi_data.py
 
@@ -195,46 +195,15 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 
 ## 5. Nhật ký Công việc Tuần 1 (Phụ lục A)
 
-**Tuần:** 1 (từ ngày 08/12/2026 đến 11/12/2026)  
-**Sinh viên:** Trịnh Văn Phú Hào – MSSV: `24110013`
-
-| Ngày | Công việc đã thực hiện | Số giờ | Dịch vụ / Tài nguyên AWS | Minh chứng (link / tệp) | Vấn đề gặp phải & Cách giải quyết |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| 08/12 | Xem giới hạn của Learner Lab, vẽ sơ đồ kiến trúc v1 trên draw.io | 3.0 | S3, Glue Crawler, Athena, KMS, Lambda, CloudWatch | `docs/architecture_diagram.drawio`; `docs/architecture_diagram.png` | Ô KMS trên draw.io chỉ hiện khung đỏ trống do sai mã icon, đã sửa từ `kms` sang `key_management_service` và thêm `strokeColor=#ffffff` |
-| 09/12 | Tạo repo GitHub, viết `week1-foundation.yaml`, `verify_week1_security.sh`, `README.md`, `.gitignore`; tạo 4 nhánh `main`, `develop`, `hao`, `nguyen` | 2.5 | CloudFormation, KMS, S3 Bucket Policy, Athena Workgroup | `infrastructure/week1-foundation.yaml`; `scripts/verify_week1_security.sh`; commit `c8d4757` | Push Git bị lỗi 403 vì máy còn lưu tài khoản GitHub cũ nên đã xóa trong Windows Credential Manager; bổ sung thêm rule `DenyWrongKmsKeyUploads` để chặn upload bằng khóa `aws/s3` mặc định |
-| 10/12 | Mở Learner Lab (`us-east-1`), deploy stack `datalake-foundation`, chạy `verify_week1_security.sh` kiểm tra 3 trường hợp upload và chụp 9 ảnh full màn hình | 3.0 | IAM (`LabRole`), CloudFormation, S3, KMS, Athena | `evidence/week1/*.png` (9 ảnh) | Lần deploy đầu chỉ ghi `Owner=24110013` nên đã chạy cập nhật lại stack với `Owner=24110013-24110040` cho đủ cả hai thành viên |
-| **Tổng cộng** | | **8.5** | | | |
-
-**Tuần:** 1 (từ ngày 08/12/2026 đến 11/12/2026)  
-**Sinh viên:** Lê Đàm Nguyên – MSSV: `24110040` (Nhóm trưởng)
-
-| Ngày | Công việc đã thực hiện | Số giờ | Dịch vụ / Tài nguyên AWS | Minh chứng (link / tệp) | Vấn đề gặp phải & Cách giải quyết |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| 08/12 | Xem các cột của bộ dữ liệu NYC Yellow Taxi, thống nhất cách chia thư mục ngày `dt=YYYY-MM-DD/` trên S3 và lưu ý mức tính phí tối thiểu 10 MB/query của Athena | 2.5 | S3, Glue Data Catalog, Athena | `docs/architecture_diagram.png`; `README.md` | Các cột mã số và số khách có ô trống (NULL) bị pandas ép sang số thực (`1.0`) và tên khu vực có dấu phẩy dễ làm lệch cột CSV, đã xử lý bằng cách ép kiểu `Int64` và thay dấu phẩy trong file zones |
-| 09/12 | Tải `yellow_tripdata_2025-01.parquet` + `taxi_zone_lookup.csv`, chạy `prepare_nyc_taxi_data.py` tách ra 29 ngày đầu + 2 ngày cuối giữ lại (`351.46 MiB`) | 3.5 | Python local (`pandas`, `pyarrow`), dữ liệu cho S3 `raw/` | `scripts/prepare_nyc_taxi_data.py`; `requirements.txt`; `evidence/week1/dataset_manifest.json`; `evidence/week1/dataset_prep_log.txt` | File gốc có 22 dòng ghi nhầm sang tháng khác nên lọc giữ đúng `3,475,204` dòng của `2025-01`; đồng thời bỏ giới hạn phiên bản cũ trong `requirements.txt` để chạy được với `pandas 3.x` |
-| 10/12 | Vào AWS Console (`us-east-1`) kiểm tra lại mã hóa S3, tag `Project`/`Owner` (`24110013-24110040`), giới hạn 1 GB trên Athena Workgroup, tổng hợp báo cáo rồi tắt Lab | 2.0 | AWS Console (`us-east-1`), S3, KMS, Athena, CloudFormation | `evidence/week1/cfn_tags.png`; `evidence/week1/athena_wg.png`; `README.md` | Kiểm tra thấy các tài nguyên đã nhận đủ tag và bấm End Lab ngay sau khi xong để tiết kiệm ngân sách Lab |
-| **Tổng cộng** | | **8.0** | | | |
+- **Số giờ thực tế Tuần 1 (`08/12 – 11/12/2026`):** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.0` giờ**
+- **Nhật ký chi tiết theo ngày (Phụ lục A):** [`docs/WORKLOG_WEEK1.md`](docs/WORKLOG_WEEK1.md)
 
 ---
 
-## 6. Bản khai báo Sử dụng AI & Phân công đóng góp (Phụ lục B)
+## 6. Bản khai báo Sử dụng AI (Phụ lục B)
 
-| Phần công việc | Công cụ AI | Nội dung đã hỏi / Mục đích sử dụng | Cách kiểm tra và điều chỉnh kết quả |
-| :--- | :--- | :--- | :--- |
-| Sơ đồ kiến trúc (`docs/architecture_diagram.drawio`) | Gemini | Hỏi cách sắp xếp luồng S3 – Lambda – Glue – Athena và tạo khung file draw.io | Mở trên draw.io sửa lại lỗi mất icon KMS (`key_management_service` + `strokeColor=#ffffff`), kiểm tra lại tên dịch vụ cho đúng giới hạn Learner Lab rồi xuất ra PNG |
-| File CloudFormation `week1-foundation.yaml` & `verify_week1_security.sh` | Gemini | Nhờ viết mẫu YAML tạo KMS key dùng `LabRole`, S3 Bucket Policy chặn upload không mã hóa và Athena Workgroup 1 GB | Tự đọc lại từng rule, thêm điều kiện chặn upload bằng khóa `aws/s3` mặc định (`DenyWrongKmsKeyUploads`), chạy deploy thật trên `us-east-1` và test đủ 3 trường hợp trên CloudShell |
-| Script cắt dữ liệu (`scripts/prepare_nyc_taxi_data.py`) | Gemini | Nhờ viết script Python tách file Parquet NYC Taxi ra từng thư mục CSV theo ngày `dt=YYYY-MM-DD/` | Xóa đoạn code đếm lỗi chưa cần ở Tuần 1, ép kiểu `Int64` cho cột số nguyên có ô trống, xử lý dấu phẩy ở `taxi_zone_lookup.csv` và chạy thật trên dữ liệu tháng 01/2025 (`3,475,204` dòng, `351.46 MiB`) |
-| Báo cáo Tuần 1 & `README.md` | Gemini | Nhờ gợi ý bố cục trình bày và lệnh mẫu cho `README.md` | Cắt gọn chỉ giữ các mục yêu cầu của Tuần 1, tự chạy lấy 9 ảnh màn hình AWS thật và điền số liệu thực tế của hai thành viên |
-
-### Bảng phân công đóng góp của nhóm
-
-| Sinh viên | Trách nhiệm chính | Tổng số giờ (4 tuần) | Chữ ký |
-| :--- | :--- | :---: | :--- |
-| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | **`34.0h`** *(Tuần 1: `8.5h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Trịnh Văn Phú Hào* |
-| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `DDL + INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí, vẽ biểu đồ & đóng gói báo cáo | **`33.5h`** *(Tuần 1: `8.0h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Lê Đàm Nguyên* |
-| **Tổng cộng nhóm** | *(Yêu cầu tối thiểu: `≥ 32.0h`/SV · `≥ 64.0h`/nhóm)* | **`67.5h`** | |
-
-Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi thực hiện trên tài khoản AWS Learner Lab của nhóm, và mọi sự hỗ trợ từ AI cũng như các nguồn tài liệu bên ngoài đều đã được khai báo đầy đủ ở trên.
+- **Bản khai báo sử dụng AI tổng hợp cả 4 tuần (đủ 3 vế `PROMPT` / `AI TẠO RA` / `SV ĐÃ SỬA`):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
+- **Bảng phân công đóng góp cả 4 tuần (`67.5h`):** xem Mục 10.4 bên dưới và [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md).
 
 ---
 
@@ -257,7 +226,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 - **Số giờ thực tế Tuần 2:** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.5` giờ**
 - **Báo cáo chi tiết Tuần 2:** [`docs/REPORT_WEEK2.md`](docs/REPORT_WEEK2.md)
 - **Nhật ký công việc Tuần 2 (Phụ lục A):** [`docs/WORKLOG_WEEK2.md`](docs/WORKLOG_WEEK2.md)
-- **Khai báo sử dụng AI (Phụ lục B – cập nhật đến Tuần 2):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
+- **Khai báo sử dụng AI (Phụ lục B – tổng hợp 4 tuần):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
 
 ### 8.1. Thành phần bổ sung ở Tuần 2
 
@@ -323,7 +292,7 @@ Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi t
 - **Số giờ thực tế Tuần 3:** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.5` giờ**
 - **Báo cáo chi tiết Tuần 3:** [`docs/REPORT_WEEK3.md`](docs/REPORT_WEEK3.md)
 - **Nhật ký công việc Tuần 3 (Phụ lục A):** [`docs/WORKLOG_WEEK3.md`](docs/WORKLOG_WEEK3.md)
-- **Khai báo sử dụng AI (Phụ lục B – cập nhật đến Tuần 3):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
+- **Khai báo sử dụng AI (Phụ lục B – tổng hợp 4 tuần):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
 
 ### 9.1. Thành phần bổ sung ở Tuần 3
 
@@ -384,7 +353,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 
 - **Báo cáo Tuần 4:** [`docs/REPORT_WEEK4.md`](docs/REPORT_WEEK4.md)
 - **Báo cáo tổng kết cuối kỳ (9 mục chuẩn + Least-Privilege Review Athena/Glue):** [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) · [`docs/FINAL_REPORT.docx`](docs/FINAL_REPORT.docx) · [`docs/FINAL_REPORT.pdf`](docs/FINAL_REPORT.pdf)
-- **Nhật ký công việc Tuần 4 (kèm mục AI hỗ trợ 3 vế):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
+- **Nhật ký công việc Tuần 4 (Phụ lục A):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
 - **Khai báo sử dụng AI (Phụ lục B – đủ 4 tuần + 3 vế):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
 
 ### 10.1. Thành phần bổ sung ở Tuần 4
@@ -392,8 +361,10 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 ```text
 ├── docs/
 │   ├── REPORT_WEEK4.md                    # Báo cáo Tuần 4 & Pre-Submission Checklist (12 ô)
-│   ├── FINAL_REPORT.md                    # Báo cáo tổng kết đồ án P620 (đủ 9 mục chuẩn, 15–30 trang khi xuất DOCX)
-│   └── WORKLOG_WEEK4.md                   # Nhật ký công việc Tuần 4 kèm mục AI hỗ trợ 3 vế
+│   ├── FINAL_REPORT.md                    # Báo cáo tổng kết đồ án P620 (đủ 9 mục chuẩn)
+│   ├── FINAL_REPORT.docx                  # Bản nộp Word (15–30 trang, kèm trang bìa HCM-UTE & 27 ảnh)
+│   ├── FINAL_REPORT.pdf                   # Bản nộp PDF xuất từ FINAL_REPORT.docx
+│   └── WORKLOG_WEEK4.md                   # Nhật ký công việc Tuần 4 (Phụ lục A)
 ├── scripts/
 │   ├── cleanup_all.sh                     # Script xóa sạch 3 stack + S3 đúng thứ tự phụ thuộc (có xác nhận DELETE)
 │   └── generate_week4_charts.py           # Sinh 3 biểu đồ phân tích 31 ngày (300 DPI, matplotlib)
@@ -420,3 +391,13 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 ```bash
 bash scripts/cleanup_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1
 ```
+
+### 10.4. Bảng phân công đóng góp của nhóm (Tổng hợp 4 tuần)
+
+| Sinh viên | Trách nhiệm chính | Tổng số giờ (4 tuần) | Chữ ký |
+| :--- | :--- | :---: | :--- |
+| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | **`34.0h`** *(Tuần 1: `8.5h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Trịnh Văn Phú Hào* |
+| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `DDL + INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí, vẽ biểu đồ & đóng gói báo cáo | **`33.5h`** *(Tuần 1: `8.0h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Lê Đàm Nguyên* |
+| **Tổng cộng nhóm** | *(Yêu cầu tối thiểu: `≥ 32.0h`/SV · `≥ 64.0h`/nhóm)* | **`67.5h`** | |
+
+Chúng tôi cam đoan dự án này do nhóm tự triển khai và kiểm chứng trên tài khoản AWS Learner Lab (`0567-4580-1691`); mọi phần có AI hỗ trợ và tài liệu tham khảo đều đã khai báo đầy đủ trong `docs/AI_USAGE_DECLARATION.md`.
