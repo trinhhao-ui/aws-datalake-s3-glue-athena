@@ -382,7 +382,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 ## 10. Tổng kết Tuần 4 (`26/12/2026 – 01/01/2027`) & Đóng gói nộp cuối kỳ (`P620_24110013_24110040`)
 
 - **Báo cáo Tuần 4:** [`docs/REPORT_WEEK4.md`](docs/REPORT_WEEK4.md)
-- **Báo cáo tổng kết cuối kỳ (9 mục chuẩn + Least-Privilege Review Athena/Glue):** [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md)
+- **Báo cáo tổng kết cuối kỳ (9 mục chuẩn + Least-Privilege Review Athena/Glue):** [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) · [`docs/FINAL_REPORT.docx`](docs/FINAL_REPORT.docx) · [`docs/FINAL_REPORT.pdf`](docs/FINAL_REPORT.pdf)
 - **Nhật ký công việc Tuần 4 (kèm mục AI hỗ trợ 3 vế):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
 - **Khai báo sử dụng AI (Phụ lục B – đủ 4 tuần + 3 vế):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
 
@@ -408,11 +408,11 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 | Hạng mục | Phụ trách | Trạng thái | Kết quả thực tế |
 | :--- | :---: | :---: | :--- |
 | Sơ đồ kiến trúc, `rebuild_all.sh`, `cleanup_all.sh` & Least-Privilege Review | **Hào** (`24110013`) | **Hoàn tất** | Sửa lỗi tham số `rebuild_all.sh`; xuất lại `docs/architecture_diagram.png` (`1537×908 px`); thêm `scripts/cleanup_all.sh` chuẩn `LF`; đối chiếu quyền tối thiểu `LabRole` (Athena/Glue/Lambda/KMS) |
-| Kiểm thử toàn vẹn `31` ngày (`Q11`, S3 `processed/`, CSV & 3 biểu đồ) | **Nguyên** (`24110040`) | **Đang chốt push** | Khớp 100% **`3,475,204` dòng / `31` ngày** trên cả 3 lớp (`2.036 s`); S3 `processed/`: `parquet_snappy/` **`74.3 MB`** (`-78.86%`) & `parquet_uncompressed/` **`99.1 MB`** (`-71.80%`); chờ push CSV & 3 biểu đồ lên `nguyen` |
+| Kiểm thử toàn vẹn `31` ngày (`Q11`, S3 `processed/`, CSV & 3 biểu đồ) | **Nguyên** (`24110040`) | **Hoàn tất (`28/12`)** | Khớp 100% **`3,475,204` dòng / `31` ngày** trên cả 3 lớp (`2.036 s`); S3 `processed/`: `parquet_snappy/` **`74.3 MB`** (`-78.86%`) & `parquet_uncompressed/` **`99.1 MB`** (`-71.80%`); benchmark **`17/17 SUCCEEDED`** (`$0.004612`, giảm `-96.47%` full scan & `-99.87%` 1 ngày) & đủ 3 biểu đồ `300 DPI` |
 | Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`), Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
 | Cost Explorer (`01/12–28/12/2026`) & Tag Audit | **Hào** (`24110013`) | **Hoàn tất** | Tổng chi phí **`$0.77` / `$50.00`** (`1.54%`: KMS `$0.56`, Glue `$0.15`, CW `$0.02`, Athena `$0.02`, S3 `$0.01`, Lambda `$0.00`); đã kiểm chứng đủ tag `Project`/`Owner` trên CloudShell |
-| Báo cáo cuối `FINAL_REPORT.docx` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) | **Chờ hoàn thiện** | Khung 9 mục đã điền số liệu `Q11`, S3 & Cost `$0.77`; chờ bảng CSV `31` ngày + 2 ảnh cleanup để xuất DOCX và đóng gói nộp |
-| Dọn dẹp sạch toàn bộ tài nguyên (`cleanup_all.sh`) | **Hào** (`24110013`) | **Bước cuối** | Chạy `bash scripts/cleanup_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1` sau khi chốt toàn bộ báo cáo & minh chứng |
+| Dọn dẹp sạch toàn bộ tài nguyên (`cleanup_all.sh`) | **Hào** (`24110013`) | **Hoàn tất (`29/12`)** | Đã xóa sạch 3 stack dự án, S3 `0` buckets, KMS CMK `b153dc04-...` chuyển **`Pending deletion`** (`2027-01-05`); lưu đủ 6 ảnh minh chứng tại `evidence/week4/cleanup_*.png` & bấm **End Lab** |
+| Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) | **Hoàn tất (`29/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`15–30` trang) và đóng gói đủ 8/8 hạng mục `P620_24110013_24110040` |
 
 ### 10.3. Lệnh dọn dẹp sạch tài nguyên (Bước cuối cùng trước khi nộp)
 
