@@ -230,8 +230,9 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 
 | Sinh viên | Trách nhiệm chính | Tổng số giờ (4 tuần) | Chữ ký |
 | :--- | :--- | :---: | :--- |
-| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | `8.5h` (Tuần 1) – *(chốt tổng ở Tuần 4)* | |
-| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `CTAS` / `INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí & vẽ biểu đồ | `8.0h` (Tuần 1) – *(chốt tổng ở Tuần 4)* | |
+| Sinh viên 1: Trịnh Văn Phú Hào (`24110013`) | CloudFormation IaC, KMS CMK & S3 Bucket Policy, luồng S3 Event + Lambda + Glue Crawler, CloudWatch, kiểm tra quyền `LabRole`, Cost Explorer & xóa tài nguyên | **`34.0h`** *(Tuần 1: `8.5h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Trịnh Văn Phú Hào* |
+| Sinh viên 2: Lê Đàm Nguyên (`24110040` – Nhóm trưởng) | Chuẩn bị dữ liệu NYC Taxi theo ngày, chuyển Parquet bằng Athena `DDL + INSERT INTO`, Glue Data Quality & SQL kiểm lỗi, 10+ câu SQL phân tích, đo chi phí, vẽ biểu đồ & đóng gói báo cáo | **`33.5h`** *(Tuần 1: `8.0h`, Tuần 2: `8.5h`, Tuần 3: `8.5h`, Tuần 4: `8.5h`)* | *Lê Đàm Nguyên* |
+| **Tổng cộng nhóm** | *(Yêu cầu tối thiểu: `≥ 32.0h`/SV · `≥ 64.0h`/nhóm)* | **`67.5h`** | |
 
 Chúng tôi xin cam đoan dự án này là sản phẩm do chính chúng tôi thực hiện trên tài khoản AWS Learner Lab của nhóm, và mọi sự hỗ trợ từ AI cũng như các nguồn tài liệu bên ngoài đều đã được khai báo đầy đủ ở trên.
 
