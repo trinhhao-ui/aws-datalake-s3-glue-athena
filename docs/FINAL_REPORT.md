@@ -12,6 +12,7 @@
 | **Thời gian thực hiện** | `08/12/2026 – 01/01/2027` (4 tuần) |
 | **Môi trường AWS** | AWS Academy Learner Lab · Account ID `0567-4580-1691` · Region `us-east-1` · IAM `LabRole` |
 | **Kho mã nguồn GitHub** | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena |
+| **Link Video Demo (Google Drive)** | https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR |
 | **Thư mục đóng gói nộp** | `P620_24110013_24110040` |
 
 ---
@@ -20,26 +21,26 @@
 
 ### 1.1. Bối cảnh và bài toán
 
-Dữ liệu phát sinh theo ngày ở định dạng văn bản (`CSV`, `JSON`) thường chiếm nhiều dung lượng lưu trữ, dễ lệch schema và tốn nhiều dữ liệu quét khi chạy truy vấn trực tiếp. Nếu dựng cụm cơ sở dữ liệu hay cụm Hadoop/Spark chạy thường trực trên EC2 thì vừa tốn chi phí cố định, vừa dễ vượt giới hạn tài nguyên trong môi trường học tập.
+Khi hệ thống thu thập dữ liệu theo ngày và lưu trữ trực tiếp dưới dạng văn bản (`CSV`, `JSON`), dung lượng lưu trữ thường phình to nhanh chóng, cấu trúc cột khó kiểm soát và mỗi câu truy vấn đều phải quét lượng dữ liệu lớn. Trong khi đó, phương án vận hành cụm cơ sở dữ liệu truyền thống hoặc cụm Hadoop/Spark chạy liên tục trên EC2 lại phát sinh chi phí cố định cao và dễ vượt quá giới hạn tài nguyên trong môi trường học tập.
 
-Đề tài **`P620` – Data Lake on S3 with AWS Glue Crawler and Amazon Athena** giải quyết bài toán này theo hướng Serverless hoàn toàn trên AWS: tách riêng lớp lưu trữ (Amazon S3), lớp quản lý metadata (AWS Glue Data Catalog) và lớp truy vấn SQL theo nhu cầu (Amazon Athena). Hệ thống bổ sung luồng tự động quét phân vùng mới (S3 Event Notification + AWS Lambda), kiểm tra chất lượng dữ liệu (AWS Glue Data Quality – DQDL), mã hóa bắt buộc bằng khóa KMS CMK + S3 Bucket Policy và theo dõi qua Amazon CloudWatch.
+Để giải quyết vấn đề này, đề tài **`P620` – Data Lake on S3 with AWS Glue Crawler and Amazon Athena** xây dựng một kiến trúc Serverless hoàn toàn trên AWS. Hệ thống tách biệt lớp lưu trữ (Amazon S3), lớp quản lý siêu dữ liệu (AWS Glue Data Catalog) và lớp truy vấn phân tích theo nhu cầu (Amazon Athena), đồng thời kết hợp cơ chế tự động phát hiện phân vùng mới (S3 Event Notification và AWS Lambda), kiểm tra chất lượng dữ liệu (AWS Glue Data Quality – DQDL), mã hóa bắt buộc bằng khóa KMS CMK kèm S3 Bucket Policy và giám sát tập trung qua Amazon CloudWatch.
 
 ### 1.2. Mục tiêu và phạm vi theo Đề tài P620
 
-Nhóm triển khai đủ 4 sản phẩm yêu cầu (Expected Products) của Đề tài `620` trên bộ dữ liệu mở **NYC Yellow Taxi Trip Records tháng 01/2025** (tổng dung lượng `< 5 GB`):
+Nhóm triển khai đầy đủ 4 sản phẩm yêu cầu (Expected Products) của Đề tài `P620` trên bộ dữ liệu mở **NYC Yellow Taxi Trip Records tháng 01/2025** với tổng dung lượng dưới `5 GB`:
 
-1. **Data Lake phân vùng theo ngày (`dt=YYYY-MM-DD`) & nạp tăng trưởng tự động:** Đưa dữ liệu tách theo ngày lên S3 `raw/`, kích hoạt Glue Crawler tự động qua S3 Event → Lambda (`CRAWL_NEW_FOLDERS_ONLY`), chuyển sang Apache Parquet (`NONE` và `SNAPPY`) tại `processed/` và chạy bộ `10+` câu SQL phân tích trên Athena.
-2. **Kiểm tra chất lượng dữ liệu (Data Quality Checks):** Xây dựng bộ `13` luật AWS Glue Data Quality (`DQDL`) kết hợp câu SQL kiểm lỗi đối chiếu (`DQ_SUMMARY`) trên Athena để phát hiện và ghi nhận đúng các dòng dữ liệu bất thường.
-3. **Phân tích tối ưu chi phí (Cost Optimization Analysis):** Đo thực tế dung lượng S3, `Data scanned`, `Billed` (tính theo sàn tối thiểu `10 MB/query` của Athena), thời gian chạy và chi phí mỗi câu truy vấn giữa `CSV`, `Parquet NONE` và `Parquet SNAPPY` ở cả kịch bản full scan lẫn lọc 1 ngày.
-4. **Bảo mật & Đánh giá quyền tối thiểu (Security Hardening & Least-Privilege Review):** Áp dụng mã hóa `SSE-KMS` với khóa CMK tự tạo (`S3 Bucket Key`), S3 Bucket Policy chặn upload thiếu mã hóa/sai khóa/HTTP, kiểm thử `3/3` kịch bản trên CloudShell và lập bảng đánh giá quyền tối thiểu cho Athena và Glue trong điều kiện dùng `LabRole`.
+1. **Xây dựng Data Lake phân vùng theo ngày (`dt=YYYY-MM-DD`) và nạp tăng trưởng tự động:** Dữ liệu sau khi tách theo ngày được đưa lên S3 `raw/`, tự động cập nhật phân vùng vào Catalog nhờ luồng S3 Event – Lambda – Glue Crawler (`CRAWL_NEW_FOLDERS_ONLY`), chuyển đổi sang định dạng cột Apache Parquet (`NONE` và `SNAPPY`) tại `processed/` và khai thác qua bộ hơn `10` truy vấn SQL phân tích trên Athena.
+2. **Kiểm tra chất lượng dữ liệu (Data Quality Checks):** Thiết kế bộ `13` luật AWS Glue Data Quality (`DQDL`) kết hợp truy vấn SQL kiểm lỗi đối chiếu (`DQ_SUMMARY`) trên Athena nhằm phát hiện và ghi nhận trung thực các bản ghi sai lệch nghiệp vụ.
+3. **Phân tích tối ưu hóa chi phí (Cost Optimization Analysis):** Đo đạc thực tế dung lượng lưu trữ S3, lượng dữ liệu quét (`Data scanned`), mức tính phí (`Billed` theo sàn tối thiểu `10 MB/query` của Athena), thời gian thực thi và chi phí truy vấn giữa `CSV`, `Parquet NONE` và `Parquet SNAPPY` ở cả hai kịch bản quét toàn bảng và lọc theo 1 ngày.
+4. **Tăng cường bảo mật và đánh giá quyền tối thiểu (Security Hardening & Least-Privilege Review):** Áp dụng mã hóa `SSE-KMS` với khóa CMK tự quản lý kèm `S3 Bucket Key`, thiết lập S3 Bucket Policy chặn truy cập thiếu mã hóa, sai khóa hoặc qua HTTP, kiểm thử thành công `3/3` kịch bản trên CloudShell và lập bảng đánh giá quyền tối thiểu cho Athena và Glue trong điều kiện sử dụng `LabRole`.
 
 ### 1.3. Tổng quan bộ dữ liệu NYC Yellow Taxi (`01/2025`)
 
-- **Nguồn dữ liệu:** NYC Taxi & Limousine Commission (TLC) Open Data (`yellow_tripdata_2025-01.parquet` và bảng tra cứu khu vực `taxi_zone_lookup.csv`).
-- **Tiền xử lý local (`scripts/prepare_nyc_taxi_data.py`):**
-  - Đọc `3,475,226` bản ghi gốc, lọc bỏ `22` dòng ghi nhầm sang tháng khác → còn đúng **`3,475,204` dòng** thuộc tháng `2025-01` (`20` cột dữ liệu + cột phân vùng `dt`).
-  - Ép kiểu `Int64` cho các cột số nguyên có `NULL` (tránh pandas đổi sang số thực `1.0`) và thay dấu phẩy trong tên khu vực ở `taxi_zone_lookup.csv` để tránh lệch cột CSV.
-  - Chia thành **`29` ngày nạp ban đầu** (`dt=2025-01-01` đến `2025-01-29`: `3,208,359` dòng, `324.53 MiB` CSV) cho Tuần 2 và **`2` ngày giữ lại (Holdout / Incremental Staging)** (`2025-01-30`: `133,266` dòng; `2025-01-31`: `133,579` dòng; tổng `266,845` dòng) để test nạp tự động ở Tuần 3 và kiểm thử tổng `31` ngày ở Tuần 4. Tổng dung lượng CSV cả `31` ngày là **`351.46 MiB`** (`< 5 GB`).
+- **Nguồn dữ liệu:** Bộ dữ liệu mở của NYC Taxi & Limousine Commission (TLC), gồm tập tin chuyến đi `yellow_tripdata_2025-01.parquet` và bảng tra cứu khu vực `taxi_zone_lookup.csv`.
+- **Tiền xử lý trên máy cục bộ (`scripts/prepare_nyc_taxi_data.py`):**
+  - Từ `3,475,226` bản ghi gốc, script lọc bỏ `22` bản ghi ghi nhầm thời gian sang tháng khác, giữ lại chính xác **`3,475,204` dòng** thuộc tháng `01/2025` với `20` cột dữ liệu và cột phân vùng ngày `dt`.
+  - Các cột số nguyên có giá trị trống (`NULL`) được ép về kiểu `Int64` để tránh `pandas` tự chuyển thành số thực (`1.0`); đồng thời dấu phẩy trong tên khu vực ở `taxi_zone_lookup.csv` được xử lý trước để không gây lệch cột khi đọc định dạng CSV.
+  - Dữ liệu sau xử lý được tách thành hai phần: **`29` ngày đầu** (`dt=2025-01-01` đến `2025-01-29`, gồm `3,208,359` dòng, dung lượng `324.53 MiB`) phục vụ triển khai nền tảng ở Tuần 2, và **`2` ngày cuối giữ lại (Holdout / Incremental Staging)** gồm `2025-01-30` (`133,266` dòng) và `2025-01-31` (`133,579` dòng, tổng `266,845` dòng) để kiểm thử luồng nạp tự động ở Tuần 3 và đối chiếu tổng thể `31` ngày ở Tuần 4. Tổng dung lượng CSV cả `31` ngày là **`351.46 MiB`**, đáp ứng giới hạn dưới `5 GB` của đề tài.
 
 ---
 
@@ -78,25 +79,25 @@ Toàn bộ hệ thống triển khai tại **Region `us-east-1` (N. Virginia)** 
 
 ### 2.4. Cân nhắc giới hạn AWS Academy Learner Lab, Tính sẵn sàng và Chi phí
 
-- **Tuân thủ giới hạn Learner Lab:** Chỉ triển khai tại `us-east-1`; không tạo IAM User/Role/Group mới mà dùng `LabRole` có sẵn; kiến trúc 100% Serverless (`0` EC2, `0` vCPU, `0` NAT Gateway) nên không chạm trần `9` EC2 / `32` vCPU và không phát sinh phí NAT theo giờ; Glue Crawler chạy tuần tự (`concurrency = 1`); Lambda nằm dưới trần `10` thực thi đồng thời; do Learner Lab chặn đăng ký Amazon QuickSight nên nhóm vẽ biểu đồ local bằng Python (`matplotlib`).
-- **Tính sẵn sàng:** S3, KMS, Lambda, Glue và Athena đều là dịch vụ quản lý đa AZ của AWS, không phụ thuộc vào một máy ảo đơn lẻ.
-- **Kiểm soát ngân sách `$50`:** Áp dụng 5 biện pháp: bật S3 Bucket Key (giảm ~99% số lệnh gọi KMS), S3 Lifecycle (14 ngày cho `athena-results/`, 1 ngày hủy multipart treo), Athena Workgroup `BytesScannedCutoffPerQuery = 1 GiB`, chuyển sang Parquet `SNAPPY` kèm phân vùng ngày, và luôn bấm **End Lab** sau mỗi buổi chạy.
+- **Tuân thủ giới hạn Learner Lab:** Toàn bộ tài nguyên chỉ triển khai tại Region `us-east-1` và dùng chung `LabRole` có sẵn, không tạo mới IAM User, Group hay Role. Do kiến trúc hoàn toàn Serverless (`0` EC2, `0` vCPU và `0` NAT Gateway), hệ thống tránh được giới hạn `9` máy ảo / `32` vCPU cũng như chi phí duy trì NAT theo giờ. Glue Crawler được vận hành tuần tự (`concurrency = 1`), Lambda hoạt động dưới mức `10` lượt thực thi đồng thời, còn biểu đồ cuối kỳ được vẽ trên máy cục bộ bằng Python (`matplotlib`) vì Learner Lab không hỗ trợ đăng ký Amazon QuickSight.
+- **Tính sẵn sàng và độ bền dữ liệu:** Các dịch vụ sử dụng (S3, KMS, Lambda, Glue và Athena) đều là dịch vụ quản lý đa vùng sẵn sàng (Multi-AZ) của AWS, giúp loại bỏ điểm lỗi đơn ở tầng máy chủ.
+- **Kiểm soát ngân sách `$50`:** Nhóm kết hợp 5 biện pháp kiểm soát chi phí gồm bật `S3 Bucket Key` để giảm khoảng `99%` số lượt gọi API KMS, cấu hình S3 Lifecycle tự xóa kết quả tạm `athena-results/` sau `14` ngày và hủy phiên multipart treo sau `1` ngày, đặt giới hạn `BytesScannedCutoffPerQuery = 1 GiB` trên Athena Workgroup, chuyển đổi dữ liệu sang Parquet `SNAPPY` kèm phân vùng ngày, và luôn nhấn **End Lab** sau mỗi buổi làm việc.
 
 ---
 
 ## 3. Triển khai từng bước trên AWS (Implementation — Tuần 1 đến Tuần 4)
 
-Hạ tầng được quản lý bằng 3 stack CloudFormation và lưu trên GitHub theo mô hình 4 nhánh (`main`, `develop`, `hao`, `nguyen`), có thể dựng lại toàn bộ bằng `bash scripts/rebuild_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1`.
+Toàn bộ hạ tầng được định nghĩa qua 3 stack CloudFormation và quản lý mã nguồn trên GitHub theo mô hình 4 nhánh (`main`, `develop`, `hao`, `nguyen`), cho phép dựng lại đồng bộ từ đầu bằng lệnh `bash scripts/rebuild_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1`.
 
 ### 3.1. Tuần 1 (`08/12 – 11/12/2026`): Hạ tầng nền & Chuẩn bị dữ liệu
 
 1. **Triển khai stack `datalake-foundation` (`infrastructure/week1-foundation.yaml`):**
-   - Tạo khóa KMS CMK `alias/datalake-s3-kms` (`b153dc04-e8c3-47af-a7f3-4e533124da04`, `PendingWindowInDays: 7`) cấp quyền mật mã cho `LabRole`.
-   - Tạo S3 Bucket `datalake-nyc-taxi-24110013-us-east-1` bật đủ 4 cờ `Block Public Access`, `BucketOwnerEnforced`, mã hóa mặc định `SSE-KMS` + `BucketKeyEnabled: true`, 2 rule Lifecycle và 3 luật `Explicit Deny` trong Bucket Policy.
-   - Tạo Athena Workgroup `datalake-analytics-wg` (`Athena engine version 3`, `EnforceWorkGroupConfiguration: true`, `BytesScannedCutoffPerQuery: 1073741824`, `SSE_KMS`, bật `PublishCloudWatchMetricsEnabled`).
-   - Gắn 2 tag `Project=DataLake-S3-Glue-Athena` và `Owner=24110013-24110040`.
-2. **Kiểm thử bảo mật (`scripts/verify_week1_security.sh`):** Chạy 3 bài test trên AWS CloudShell → đạt `3/3` (`AccessDenied` khi không mã hóa hoặc dùng `aws/s3`; upload thành công khi truyền đúng CMK ARN kèm `BucketKey: True`).
-3. **Chuẩn bị dữ liệu local (`scripts/prepare_nyc_taxi_data.py`):** Tách `3,475,204` dòng thành `29` ngày ban đầu + `2` ngày holdout (`351.46 MiB`), xuất `evidence/week1/dataset_manifest.json`.
+   - Khởi tạo khóa KMS CMK `alias/datalake-s3-kms` (`b153dc04-e8c3-47af-a7f3-4e533124da04`, thời gian chờ hủy `PendingWindowInDays: 7`) và cấp quyền mã hóa/giải mã cho `LabRole`.
+   - Khởi tạo S3 Bucket `datalake-nyc-taxi-24110013-us-east-1` với đầy đủ 4 cờ `Block Public Access`, chế độ `BucketOwnerEnforced`, mã hóa mặc định `SSE-KMS` kèm `BucketKeyEnabled: true`, 2 quy tắc Lifecycle và 3 luật `Explicit Deny` trong Bucket Policy.
+   - Khởi tạo Athena Workgroup `datalake-analytics-wg` sử dụng Engine v3, bật `EnforceWorkGroupConfiguration: true`, giới hạn quét `1 GiB`/truy vấn (`1073741824` bytes), bắt buộc mã hóa kết quả `SSE_KMS` và đẩy metric sang CloudWatch.
+   - Gắn đồng nhất 2 thẻ phân loại `Project=DataLake-S3-Glue-Athena` và `Owner=24110013-24110040` cho toàn bộ tài nguyên.
+2. **Kiểm thử bảo mật (`scripts/verify_week1_security.sh`):** Chạy 3 kịch bản tải lên trên AWS CloudShell và đạt kết quả `3/3`: hệ thống từ chối (`AccessDenied`) khi không khai báo mã hóa hoặc dùng khóa mặc định `aws/s3`, và chỉ cho phép tải lên kèm `BucketKey: True` khi truyền đúng ARN khóa CMK của nhóm.
+3. **Chuẩn bị dữ liệu cục bộ (`scripts/prepare_nyc_taxi_data.py`):** Tách `3,475,204` dòng thành `29` ngày ban đầu và `2` ngày holdout (tổng `351.46 MiB`), đồng thời lưu bản đối chiếu vào `evidence/week1/dataset_manifest.json`.
 
 ![Hình 3.1 – Stack datalake-foundation UPDATE_COMPLETE trên AWS CloudFormation](../evidence/week1/cfn_stack.png)
 
@@ -106,11 +107,11 @@ Hạ tầng được quản lý bằng 3 stack CloudFormation và lưu trên Git
 
 ### 3.2. Tuần 2 (`12/12 – 18/12/2026`): Nạp dữ liệu Raw, Glue Crawler & Chuyển đổi Parquet
 
-1. **Upload `29` ngày CSV + `zones` (`scripts/upload_week2_raw.sh`):** Đẩy `30/30` tệp (`324.54 MiB`) lên `raw/trips/` và `raw/zones/` kèm `--sse aws:kms --sse-kms-key-id <KmsKeyArnOut>`, xác nhận qua `head-object` đủ `30/30` tệp dùng đúng CMK và `BucketKey=True`.
-2. **Triển khai stack `datalake-glue` (`infrastructure/week2-glue.yaml`):** Tạo Glue Database `datalake_nyc_taxi_db` và Glue Crawler `nyc-taxi-raw-crawler` (`LabRole`, 2 `S3Targets` tách riêng `raw/trips/` và `raw/zones/`, `RecrawlBehavior: CRAWL_NEW_FOLDERS_ONLY`, `UpdateBehavior: LOG`, `DeleteBehavior: LOG`).
-3. **Chạy Crawler lần đầu:** Hoàn tất trong **`42` giây** (`0.121` DPU-hours), tạo bảng `trips` (`29` phân vùng `dt`) và `zones` trong Glue Data Catalog.
-4. **Chuyển sang 2 bảng Parquet (`sql/00_ctas_parquet.sql`):** Dùng `CREATE EXTERNAL TABLE` trỏ thẳng `processed/parquet_uncompressed/` (`'parquet.compression'='NONE'`) và `processed/parquet_snappy/` (`'parquet.compression'='SNAPPY'`) kết hợp `INSERT INTO ... SELECT TRY_CAST(...)`. Đếm đối chiếu khớp **`3,208,359` dòng / `29` ngày** trên cả 3 lớp (`324.53 MiB` CSV → `92.40 MiB` Parquet NONE → `69.13 MiB` Parquet SNAPPY).
-5. **Benchmark bộ `16` truy vấn SQL (`sql/01_analytics_queries.sql` & `scripts/benchmark_athena_week2.py`):** `16/16` truy vấn `SUCCEEDED`, lưu kết quả vào `evidence/week2/benchmark_results.csv`.
+1. **Tải `29` ngày CSV và bảng `zones` lên S3 (`scripts/upload_week2_raw.sh`):** Đẩy đủ `30/30` tệp (`324.54 MiB`) vào `raw/trips/` và `raw/zones/` kèm tham số `--sse aws:kms --sse-kms-key-id <KmsKeyArnOut>`. Kết quả kiểm tra bằng `head-object` xác nhận toàn bộ `30/30` tệp đều được mã hóa đúng khóa CMK với `BucketKey=True`.
+2. **Triển khai stack `datalake-glue` (`infrastructure/week2-glue.yaml`):** Tạo cơ sở dữ liệu `datalake_nyc_taxi_db` và Glue Crawler `nyc-taxi-raw-crawler` chạy bằng `LabRole`. Crawler được cấu hình tách riêng 2 đường dẫn `raw/trips/` và `raw/zones/`, bật `RecrawlBehavior: CRAWL_NEW_FOLDERS_ONLY` cùng `UpdateBehavior: LOG` và `DeleteBehavior: LOG`.
+3. **Chạy Glue Crawler lần đầu:** Quá trình quét hoàn tất sau **`42` giây** (`0.121` DPU-hours), tự động khởi tạo bảng `trips` (`29` phân vùng `dt`) và bảng `zones` trong Glue Data Catalog.
+4. **Chuyển đổi sang 2 bảng Parquet (`sql/00_ctas_parquet.sql`):** Nhóm sử dụng `CREATE EXTERNAL TABLE` trỏ trực tiếp về `processed/parquet_uncompressed/` (`'parquet.compression'='NONE'`) và `processed/parquet_snappy/` (`'parquet.compression'='SNAPPY'`) kết hợp lệnh `INSERT INTO ... SELECT TRY_CAST(...)`. Kết quả đối chiếu khớp **`3,208,359` dòng / `29` ngày** trên cả 3 lớp lưu trữ, với dung lượng giảm từ `324.53 MiB` (CSV) xuống `92.40 MiB` (Parquet NONE) và `69.13 MiB` (Parquet SNAPPY).
+5. **Đo hiệu năng bộ `16` truy vấn SQL (`sql/01_analytics_queries.sql` và `scripts/benchmark_athena_week2.py`):** Cả `16/16` câu truy vấn đều hoàn tất thành công (`SUCCEEDED`) và ghi đầy đủ số liệu vào `evidence/week2/benchmark_results.csv`.
 
 ![Hình 3.4 – AWS Glue Crawler hoàn tất trong 42 giây và tạo đủ 2 bảng trong Data Catalog](../evidence/week2/glue_crawler_run.png)
 
@@ -121,13 +122,13 @@ Hạ tầng được quản lý bằng 3 stack CloudFormation và lưu trên Git
 ### 3.3. Tuần 3 (`19/12 – 25/12/2026`): Tự động hóa Event-Driven, Data Quality & Giám sát
 
 1. **Triển khai stack `datalake-automation` (`infrastructure/week3-automation.yaml`):**
-   - Tạo hàm Lambda `nyc-taxi-trigger-crawler` (`Python 3.11`, `LabRole`, timeout `30s`, RAM `128 MB`, cấu hình qua biến môi trường `CRAWLER_NAME`, `EXPECTED_PREFIX`, `EXPECTED_SUFFIX`, không hardcode secret).
-   - Gắn `AWS::Lambda::Permission` giới hạn đúng `SourceAccount` và `SourceArn` của S3 bucket; cấu hình S3 Event Notification (`prefix: raw/trips/`, `suffix: .csv`).
-   - Tạo CloudWatch Alarm `nyc-taxi-trigger-crawler-errors` (`Errors > 0`, chu kỳ `300s`) và CloudWatch Dashboard `datalake-nyc-taxi-dashboard` (nhúng bảng chi phí CSV vs Parquet `Q00a`–`Q00f`, biểu đồ Lambda `Invocations`/`Errors`/`Duration` và Athena `ProcessedBytes`).
-2. **Kiểm thử nạp tăng trưởng 2 ngày holdout (`scripts/upload_week3_incremental.sh`):** Upload `dt=2025-01-30` (`133,266` dòng) và `dt=2025-01-31` (`133,579` dòng) lên S3. S3 Event gọi Lambda `2` lần (`Errors: 0`): lượt 1 (`533.57 ms`) gọi `StartCrawler` thành công; lượt 2 (`453.48 ms`) bắt `CrawlerRunningException` và bỏ qua an toàn. Glue Crawler tự quét thêm 2 phân vùng mới → bảng `trips` đạt **`31` phân vùng**.
-3. **Nạp tăng trưởng Parquet Snappy & Data Quality (`sql/02_week3_incremental_and_dq.sql` & `sql/dqdl_trips_ruleset.dqdl`):**
-   - `INSERT INTO trips_parquet_snappy WHERE dt IN ('2025-01-30', '2025-01-31')` quét `26.659 MiB`, đưa bảng lên đúng **`3,475,204` dòng / `31` ngày** (khớp `raw_csv`).
-   - Chạy bộ `13` luật Glue Data Quality đạt **`DQ score 69%` (`9/13 PASS`, `4/13 FAIL`)**, đối chiếu khớp với câu SQL `DQ_SUMMARY` trên Athena.
+   - Tạo hàm Lambda `nyc-taxi-trigger-crawler` (`Python 3.11`, `LabRole`, timeout `30s`, RAM `128 MB`) nhận cấu hình qua các biến môi trường `CRAWLER_NAME`, `EXPECTED_PREFIX`, `EXPECTED_SUFFIX` và không lưu cứng thông tin nhạy cảm.
+   - Gắn `AWS::Lambda::Permission` giới hạn đúng `SourceAccount` và `SourceArn` của S3 bucket, đồng thời bật S3 Event Notification cho tiền tố `raw/trips/` và hậu tố `.csv`.
+   - Khởi tạo CloudWatch Alarm `nyc-taxi-trigger-crawler-errors` (`Errors > 0`, chu kỳ `300s`) và CloudWatch Dashboard `datalake-nyc-taxi-dashboard` tích hợp bảng chi phí CSV vs Parquet (`Q00a`–`Q00f`), đồ thị Lambda (`Invocations`, `Errors`, `Duration`) và chỉ số Athena `ProcessedBytes`.
+2. **Kiểm thử luồng nạp tăng trưởng 2 ngày holdout (`scripts/upload_week3_incremental.sh`):** Khi tải lên `dt=2025-01-30` (`133,266` dòng) và `dt=2025-01-31` (`133,579` dòng), S3 Event kích hoạt Lambda `2` lượt với `Errors: 0`. Lượt thứ nhất (`533.57 ms`) gọi `StartCrawler` thành công; lượt thứ hai (`453.48 ms`) bắt ngoại lệ `CrawlerRunningException` và bỏ qua an toàn. Sau khi hoàn tất, bảng `trips` được cập nhật đủ **`31` phân vùng**.
+3. **Nạp tăng trưởng Parquet Snappy và đánh giá Data Quality (`sql/02_week3_incremental_and_dq.sql` và `sql/dqdl_trips_ruleset.dqdl`):**
+   - Lệnh `INSERT INTO trips_parquet_snappy WHERE dt IN ('2025-01-30', '2025-01-31')` quét `26.659 MiB` và nâng tổng dữ liệu bảng lên chính xác **`3,475,204` dòng / `31` ngày**, trùng khớp hoàn toàn với `raw_csv`.
+   - Bộ `13` luật AWS Glue Data Quality đạt **`DQ score 69%` (`9/13 PASS`, `4/13 FAIL`)**, cho kết quả thống nhất với câu truy vấn kiểm lỗi `DQ_SUMMARY` trên Athena.
 
 ![Hình 3.7 – CloudFormation hiển thị đầy đủ 3 stack (datalake-foundation, datalake-glue, datalake-automation)](../evidence/week3/cfn_automation_stack.png)
 
@@ -137,9 +138,9 @@ Hạ tầng được quản lý bằng 3 stack CloudFormation và lưu trên Git
 
 ### 3.4. Tuần 4 (`26/12/2026 – 01/01/2027`): Kiểm thử tổng thể 31 ngày, Trực quan hóa, Demo & Cleanup
 
-1. **Rà soát hạ tầng, sơ đồ kiến trúc, bảo mật & dọn dẹp (`Hào – 24110013`):** Sửa lỗi truyền tham số `rebuild_all.sh` trong `README.md`, cập nhật 4 nhãn trên `docs/architecture_diagram.drawio` và xuất lại PNG (`1537×908 px`), lập bảng Least-Privilege Review cho `LabRole` (Mục 4.5), chụp Cost Explorer (`$0.77`) + đối chiếu Tag (`resourcegroupstaggingapi`) trên CloudShell, và chạy `scripts/cleanup_all.sh` (`29/12/2026`, xác nhận `DELETE`) xóa sạch 3 stack + S3 bucket + chuyển KMS CMK sang `Pending deletion`.
-2. **Đồng bộ kiểm thử `31` ngày & Vẽ biểu đồ (`Nguyên – 24110040`):** Phát hiện `trips_parquet_uncompressed` ở Tuần 3 vẫn ở `29` ngày nên tách riêng `sql/03a_week4_sync_uncompressed_31days.sql` nạp nốt 2 ngày holdout 1 lần duy nhất, kiểm chứng khớp `3,475,204` dòng / `31` ngày trên cả 3 lớp (`Q11`), đo dung lượng S3 `processed/` (`74.3 MB` SNAPPY / `99.1 MB` NONE), chạy bộ `17` truy vấn `sql/03_week4_e2e_31days.sql` qua `scripts/benchmark_athena_week2.py` và xuất 3 biểu đồ `300 DPI` bằng `scripts/generate_week4_charts.py`.
-3. **Quay Video Demo Live (`Hào 04:58` + `Nguyên 04:26`):** Cả hai thành viên thuyết minh trực tiếp trên AWS Console (`us-east-1`, Account `0567-4580-1691`) đúng phần việc trong worklog (Hào: kiến trúc, hạ tầng, CloudWatch, Cost; Nguyên: Athena `31` ngày, Parquet, Glue DQDL `69%`, 3 biểu đồ) và xuất file `Demo_P620_24110013_24110040.mp4` (`09:25 ≤ 10:00`).
+1. **Rà soát hạ tầng, sơ đồ kiến trúc, bảo mật và dọn dẹp (`Hào – 24110013`):** Khắc phục lỗi truyền tham số `rebuild_all.sh` trong `README.md`, cập nhật 4 nhãn trên `docs/architecture_diagram.drawio` và xuất lại ảnh PNG (`1537×908 px`), đồng thời hoàn thiện bảng đánh giá quyền tối thiểu cho `LabRole` (Mục 4.5). Sau khi hoàn tất quay demo, chụp Cost Explorer (`$0.77`) và kiểm tra thẻ Tag qua `resourcegroupstaggingapi` trên CloudShell, thành viên chạy `scripts/cleanup_all.sh` vào ngày `29/12/2026` (xác nhận `DELETE`) để xóa sạch cả 3 stack, làm trống S3 bucket và chuyển khóa KMS CMK sang trạng thái `Pending deletion`.
+2. **Đồng bộ kiểm thử `31` ngày và trực quan hóa (`Nguyên – 24110040`):** Vì ở Tuần 3 bảng `trips_parquet_uncompressed` mới có `29` ngày trong khi `trips` và `trips_parquet_snappy` đã đủ `31` ngày, nhóm tách riêng `sql/03a_week4_sync_uncompressed_31days.sql` để nạp bổ sung 2 ngày holdout một lần duy nhất. Sau đó, nhóm chạy đối chiếu `Q11` xác nhận cả 3 lớp khớp `3,475,204` dòng / `31` ngày, đo dung lượng S3 `processed/` (`74.3 MB` cho SNAPPY và `99.1 MB` cho NONE), chạy benchmark `17` truy vấn trong `sql/03_week4_e2e_31days.sql` qua `scripts/benchmark_athena_week2.py` và xuất 3 biểu đồ `300 DPI` bằng `scripts/generate_week4_charts.py`.
+3. **Quay Video Demo Live (`Hào 04:58` và `Nguyên 04:26`):** Hai thành viên trình diễn trực tiếp trên AWS Console (`us-east-1`, Account `0567-4580-1691`) theo đúng phần phụ trách trong worklog. Hào trình bày kiến trúc, 3 stack hạ tầng, bảo mật, CloudWatch và chi phí; Nguyên trình bày Athena `31` ngày, Parquet, Glue DQDL (`69%`) và 3 biểu đồ phân tích, hoàn thiện tệp `Demo_P620_24110013_24110040.mp4` dài `09:25` (`≤ 10:00`), lưu trữ tại https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR.
 
 ---
 
@@ -147,11 +148,11 @@ Hạ tầng được quản lý bằng 3 stack CloudFormation và lưu trên Git
 
 ### 4.1. Quản lý danh tính (IAM) và giới hạn Learner Lab
 
-Trên AWS Academy Learner Lab, sinh viên không tạo mới được IAM User, Group hay Role. Mọi dịch vụ trong dự án (Glue Crawler, Lambda Trigger, CloudFormation, phiên chạy Athena) đều dùng **`LabRole`** (`arn:aws:iam::056745801691:role/LabRole`). Vì `LabRole` có quyền khá rộng ở tầng Identity-based Policy, nhóm siết chặt thêm ở tầng **Resource-based Policies** (KMS Key Policy, S3 Bucket Policy và Lambda Resource Policy).
+Trên môi trường AWS Academy Learner Lab, sinh viên không được phép tạo mới IAM User, Group hoặc Role. Do đó, toàn bộ dịch vụ trong dự án (Glue Crawler, Lambda Trigger, CloudFormation và phiên truy vấn Athena) đều vận hành dưới **`LabRole`** (`arn:aws:iam::056745801691:role/LabRole`). Vì `LabRole` mang phạm vi quyền tương đối rộng ở tầng Identity-based Policy, nhóm bổ sung các lớp kiểm soát ở tầng **Resource-based Policies** gồm KMS Key Policy, S3 Bucket Policy và Lambda Resource Policy.
 
 ### 4.2. An ninh mạng (Network & Security Groups)
 
-Hệ thống dùng 100% dịch vụ Serverless (S3, KMS, Lambda, Glue, Athena, CloudWatch), không dựng EC2, RDS hay VPC/NAT Gateway nên **Security Group = N/A** (không mở cổng TCP/UDP công khai `0.0.0.0/0`). Toàn bộ truy cập vào S3 phải đi qua HTTPS/TLS nhờ luật `DenyInsecureTransport` (`aws:SecureTransport = false`).
+Do hệ thống sử dụng hoàn toàn các dịch vụ Serverless (S3, KMS, Lambda, Glue, Athena và CloudWatch) và không triển khai EC2, RDS hay VPC/NAT Gateway, hạng mục **Security Group là N/A** và không có cổng mạng TCP/UDP công khai nào được mở ra `0.0.0.0/0`. Mọi lưu lượng truy cập S3 đều bị ràng buộc phải đi qua kênh mã hóa HTTPS/TLS nhờ luật `DenyInsecureTransport` (`aws:SecureTransport = false`).
 
 ### 4.3. Mã hóa dữ liệu & Chính sách S3 Bucket
 
@@ -179,7 +180,7 @@ Hệ thống dùng 100% dịch vụ Serverless (S3, KMS, Lambda, Glue, Athena, C
 | **AWS Lambda Trigger** (`nyc-taxi-trigger-crawler`) | Gán `LabRole` (rộng hơn mức cần thiết cho 1 hàm trigger) | Nếu mã nguồn bị khai thác có thể gọi các API AWS ngoài phạm vi Glue | • Glue: chỉ duy nhất `glue:StartCrawler` trên ARN `arn:aws:glue:us-east-1:056745801691:crawler/nyc-taxi-raw-crawler`<br>• Logs: chỉ `logs:CreateLogGroup`, `CreateLogStream`, `PutLogEvents` trên `/aws/lambda/nyc-taxi-trigger-crawler`<br>• Không cấp bất kỳ quyền `s3:GetObject` / `s3:PutObject` / `kms:*` nào vì Lambda chỉ đọc tên key từ payload sự kiện | `AWS::Lambda::Permission` ràng buộc chặt `Principal: s3.amazonaws.com`, `SourceAccount` và `SourceArn` của duy nhất bucket Data Lake; code lọc chặt `prefix=raw/trips/` & `suffix=.csv` |
 | **AWS KMS CMK** (`alias/datalake-s3-kms`) | Key Policy tách biệt `root` (quản trị) và `LabRole` (mật mã) | Nếu gộp `kms:*` cho Role ứng dụng có thể tự xóa/vô hiệu hóa khóa | • Key Admin Role riêng cho `kms:Create*`, `ScheduleKeyDeletion`, `PutKeyPolicy`<br>• Service Roles chỉ có `Encrypt`, `Decrypt`, `ReEncrypt*`, `GenerateDataKey*`, `DescribeKey` kèm `Condition` theo `kms:ViaService` | Đã áp dụng tách rõ 2 Statement trong `week1-foundation.yaml`: chỉ `root` có `kms:*`, còn `LabRole` chỉ được cấp đúng 5 quyền mật mã tối thiểu |
 
-**Nhận xét:** Do Learner Lab không cho tách 3 IAM Role riêng (`GlueCrawlerRole`, `LambdaTriggerRole`, `AthenaAnalystRole`), nhóm siết quyền ở tầng Resource-based Policy (KMS Key Policy, S3 Bucket Policy, Lambda Permission) và bật Workgroup Enforcement, đồng thời ghi rõ bộ quyền tách vai trò ở bảng trên để áp dụng khi chuyển sang môi trường AWS thực tế.
+**Nhận xét:** Do giới hạn của Learner Lab không cho phép tách riêng 3 IAM Role (`GlueCrawlerRole`, `LambdaTriggerRole`, `AthenaAnalystRole`), nhóm đã kiểm soát phạm vi truy cập ở tầng Resource-based Policy (KMS Key Policy, S3 Bucket Policy, Lambda Permission) kết hợp với cơ chế Workgroup Enforcement, đồng thời tài liệu hóa sẵn ma trận tách vai trò ở bảng trên để áp dụng khi triển khai trên môi trường AWS thực tế.
 
 ---
 
@@ -245,15 +246,15 @@ Hệ thống dùng 100% dịch vụ Serverless (S3, KMS, Lambda, Glue, Athena, C
 ![Hình 5.2 – Biểu đồ thời gian thực thi Engine Athena và hiệu ứng sàn tính phí 10 MB/query](../evidence/week4/chart_02_cost_and_latency_comparison.png)
 
 **Nhận xét:**
-- Chuyển từ định dạng hàng (`CSV`) sang định dạng cột (`Parquet SNAPPY`) giúp Athena chỉ đọc đúng `2–3` cột có trong `SELECT`/`WHERE` (Column Projection), giảm dữ liệu quét toàn bảng hơn `96%` và rút thời gian chạy từ `1,675 ms` xuống `1,114 ms` (`-33.5%` ở mốc 29 ngày; và `1,548 ms` xuống `1,259 ms` ở mốc 31 ngày).
-- Khi lọc thêm theo ngày (`WHERE dt = '...'`), lượng quét thực tế tụt xuống `0.460 – 0.491 MiB` (`518 – 590 ms`, giảm `> 99.8%`). Tuy nhiên vì Athena tính sàn tối thiểu `10 MB/query`, mức `Billed` dừng ở `10.00 MiB` (`$0.000048`/câu). Do đó với dữ liệu `< 5 GB`, chia phân vùng theo ngày là hợp lý; không nên chia nhỏ hơn theo giờ (`dt + hour`) vì sẽ tăng số file nhỏ và thời gian đọc metadata mà không giảm thêm tiền.
+- Việc chuyển từ định dạng hướng dòng (`CSV`) sang định dạng hướng cột (`Parquet SNAPPY`) cho phép Athena chỉ đọc đúng `2–3` cột xuất hiện trong mệnh đề `SELECT` và `WHERE` (Column Projection). Nhờ đó, lượng dữ liệu quét toàn bảng giảm hơn `96%`, còn thời gian thực thi rút ngắn từ `1,675 ms` xuống `1,114 ms` (`-33.5%` ở mốc `29` ngày) và từ `1,548 ms` xuống `1,259 ms` ở mốc `31` ngày.
+- Khi kết hợp lọc theo phân vùng ngày (`WHERE dt = '...'`), lượng dữ liệu quét thực tế chỉ còn `0.460 – 0.491 MiB` (`518 – 590 ms`, giảm hơn `99.8%` so với quét toàn bảng CSV). Tuy nhiên, do Amazon Athena áp dụng mức tính phí tối thiểu `10 MB/query`, dung lượng tính phí (`Billed`) dừng ở ngưỡng `10.00 MiB` (`$0.000048`/truy vấn). Kết quả này cho thấy ở quy mô dữ liệu dưới `5 GB`, phân vùng theo ngày là lựa chọn hợp lý; việc chia nhỏ hơn theo giờ (`dt + hour`) sẽ làm tăng số tệp nhỏ và chi phí đọc metadata mà không giúp tiết kiệm thêm chi phí truy vấn.
 
 ### 5.3. Phân tích nghiệp vụ NYC Taxi (10 câu SQL `Q01`–`Q10` & Xu hướng 31 ngày)
 
-- **Doanh thu theo quận (`Q05`):** `Manhattan` chiếm `75.05%` doanh thu, tiếp theo là `Queens` (`22.00%`, chủ yếu từ 2 sân bay `JFK` và `LaGuardia`) và `Brooklyn` (`1.99%`).
-- **Điểm đón khách & tuyến đường (`Q03`, `Q04`, `Q09`):** `Midtown Center` nhiều lượt đón nhất (`156,310` chuyến trong 29 ngày), `JFK Airport` đứng đầu doanh thu (`$9.95M`); tuyến đông nhất là `Upper East Side South → Upper East Side North`.
-- **Thanh toán & tiền tip (`Q07`):** Thẻ tín dụng (`Credit card`) chiếm đa số với tip trung bình `26.8%` (`$4.11`/chuyến), còn tiền mặt (`Cash`) không ghi nhận tip trên đồng hồ (`0.0%`).
-- **Xu hướng 31 ngày (`Q01`, `Q06`, `Q08`, `Q10`):** Toàn tháng `01/2025` đạt **`3,475,204` chuyến** và **`$89.00M`** doanh thu. Biểu đồ ngày làm lộ 3 mốc có tỷ lệ bản ghi bất thường tăng cao (`20/01`: `6.72%`, `30/01`: `7.37%`, `31/01`: `9.23%`), khớp với phần kiểm lỗi Data Quality bên dưới.
+- **Phân bố doanh thu theo quận (`Q05`):** `Manhattan` đóng góp tỷ trọng lớn nhất với `75.05%` tổng doanh thu, theo sau là `Queens` (`22.00%`, chủ yếu đến từ hai sân bay `JFK` và `LaGuardia`) và `Brooklyn` (`1.99%`).
+- **Điểm nóng đón khách và tuyến phổ biến (`Q03`, `Q04`, `Q09`):** `Midtown Center` dẫn đầu về số lượt đón khách (`156,310` chuyến trong `29` ngày), trong khi `JFK Airport` dẫn đầu về doanh thu (`$9.95M`). Tuyến di chuyển có mật độ cao nhất là `Upper East Side South → Upper East Side North`.
+- **Hình thức thanh toán và tiền tip (`Q07`):** Thanh toán qua thẻ tín dụng (`Credit card`) chiếm ưu thế với mức tip trung bình `26.8%` (`$4.11`/chuyến), trong khi các chuyến thanh toán tiền mặt (`Cash`) không ghi nhận tiền tip trên đồng hồ cước (`0.0%`).
+- **Xu hướng toàn tháng `31` ngày (`Q01`, `Q06`, `Q08`, `Q10`):** Tổng lượng chuyến cả tháng `01/2025` đạt **`3,475,204` chuyến** với doanh thu **`$89.00M`**. Biểu đồ theo ngày cho thấy `3` thời điểm có tỷ lệ bản ghi bất thường tăng đột biến (`20/01`: `6.72%`, `30/01`: `7.37%`, `31/01`: `9.23%`), phù hợp trực tiếp với các kết quả kiểm tra Data Quality ở Mục 5.4.
 
 ![Hình 5.3 – Xu hướng số chuyến và doanh thu 31 ngày NYC Yellow Taxi tháng 01/2025 (kèm 2 ngày holdout và mốc DQ spike)](../evidence/week4/chart_03_daily_trips_revenue_31days.png)
 
@@ -312,15 +313,15 @@ Tính đến ngày **`28/12/2026`** (`01/12/2026 – 28/12/2026`, sau khi hoàn 
 
 ### 6.2. Tổng hợp 5 kỹ thuật tối ưu chi phí đã áp dụng
 
-1. **Chuyển định dạng cột & nén (`Parquet SNAPPY`):** Giảm **`78.70%`** dung lượng S3 trên `29` ngày (`324.53 → 69.13 MiB`) và **`78.86%`** trên `31` ngày (`351.46 MiB → 74.3 MB`); giảm `96.46%` lượng quét Athena full scan trên `29` ngày (`324.53 → 11.48 MiB`) và **`96.47%`** trên `31` ngày (`351.19 → 12.40 MiB`).
-2. **Phân vùng theo ngày (`dt=YYYY-MM-DD`) & Partition Pruning:** Kéo lượng quét truy vấn 1 ngày xuống `0.491 MiB` (`-99.85%`, Tuần 2) và **`0.460 MiB` (`-99.87%`, `518 ms`, Tuần 4)**, đồng thời giữ hạt theo ngày cho phù hợp với sàn `10 MB/query` của Athena.
-3. **Bật `S3 Bucket Key` cho `SSE-KMS`:** Giảm ~`99%` số lượt gọi `kms:GenerateDataKey` / `kms:Decrypt` khi đọc/ghi nhiều file Parquet, giữ phí KMS ở mức phí thuê khóa cơ bản.
-4. **S3 Lifecycle & Athena Scan Cutoff:** Tự hủy multipart upload treo sau `1` ngày, xóa kết quả tạm `athena-results/` sau `14` ngày, và khóa `BytesScannedCutoffPerQuery = 1 GiB` (`~$0.005`/query tối đa) trên Workgroup.
-5. **Crawler tăng trưởng (`CRAWL_NEW_FOLDERS_ONLY`) & Serverless:** Chỉ quét thư mục mới thay vì quét lại toàn bucket; không tốn phí chạy nền của EC2, EMR hay NAT Gateway.
+1. **Chuyển đổi định dạng cột và nén dữ liệu (`Parquet SNAPPY`):** Dung lượng lưu trữ trên S3 giảm **`78.70%`** ở mốc `29` ngày (`324.53 → 69.13 MiB`) và **`78.86%`** ở mốc `31` ngày (`351.46 MiB → 74.3 MB`). Đồng thời, lượng dữ liệu Athena phải quét khi chạy full scan giảm `96.46%` (`29` ngày: `324.53 → 11.48 MiB`) và **`96.47%`** (`31` ngày: `351.19 → 12.40 MiB`).
+2. **Phân vùng theo ngày (`dt=YYYY-MM-DD`) kết hợp Partition Pruning:** Lượng dữ liệu quét cho truy vấn lọc `1` ngày giảm xuống còn `0.491 MiB` (`-99.85%`, Tuần 2) và **`0.460 MiB`** (`-99.87%`, `518 ms`, Tuần 4). Mức phân vùng theo ngày cũng cân bằng tốt giữa số lượng tệp trên S3 và sàn tính phí `10 MB/query` của Athena.
+3. **Kích hoạt `S3 Bucket Key` cho `SSE-KMS`:** Giảm khoảng `99%` số lượt gọi `kms:GenerateDataKey` và `kms:Decrypt` khi đọc ghi hàng loạt tệp Parquet, giúp chi phí KMS chủ yếu chỉ còn phí duy trì khóa định kỳ.
+4. **S3 Lifecycle và giới hạn quét trên Athena Workgroup:** Tự động hủy phiên multipart upload chưa hoàn tất sau `1` ngày, xóa kết quả truy vấn tạm tại `athena-results/` sau `14` ngày, đồng thời khóa cứng mức `BytesScannedCutoffPerQuery = 1 GiB` (tối đa `~$0.005`/truy vấn).
+5. **Crawler tăng trưởng (`CRAWL_NEW_FOLDERS_ONLY`) và kiến trúc Serverless:** Crawler chỉ quét các thư mục phân vùng mới thay vì quét lại toàn bộ bucket, trong khi mô hình Serverless loại bỏ hoàn toàn chi phí chờ của EC2, EMR hay NAT Gateway.
 
 ### 6.3. Quy trình và minh chứng Dọn dẹp tài nguyên (Cleanup — thực hiện `29/12/2026`)
 
-Để tránh phát sinh thêm chi phí sau khi kết thúc dự án (chủ yếu là phí KMS CMK `$1.00/tháng` và lưu trữ S3), ngày **`29/12/2026`** (sau khi hoàn tất Video Demo và chụp Cost Explorer), nhóm kéo nhánh `hao` trên AWS CloudShell (`evidence/week4/cleanup_cloudshell_git_sync.png`) và chạy `bash scripts/cleanup_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1` (`evidence/week4/cleanup_cloudshell_run.png`) theo đúng 4 bước phụ thuộc:
+Sau khi hoàn tất quay Video Demo và ghi nhận số liệu Cost Explorer, nhóm tiến hành dọn dẹp toàn bộ tài nguyên vào ngày **`29/12/2026`** nhằm tránh phát sinh thêm chi phí định kỳ (đặc biệt là phí KMS CMK `$1.00/tháng` và phí lưu trữ S3). Trên AWS CloudShell, nhóm đồng bộ mã nguồn từ nhánh `hao` (`evidence/week4/cleanup_cloudshell_git_sync.png`) rồi thực thi `bash scripts/cleanup_all.sh datalake-nyc-taxi-24110013-us-east-1 us-east-1` (`evidence/week4/cleanup_cloudshell_run.png`) theo đúng thứ tự phụ thuộc 4 bước:
 
 1. Xóa stack `datalake-automation` (Lambda, Permission, Alarm, Dashboard).
 2. Xóa stack `datalake-glue` (Glue Crawler & Glue Database).

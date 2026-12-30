@@ -77,7 +77,7 @@
   - **Dung lượng S3 `processed/` (`31` ngày):** `parquet_uncompressed/` **`99.1 MB`** (`60` objects, `-71.80%` so với CSV `351.46 MiB`) · `parquet_snappy/` **`74.3 MB`** (`60` objects, `-78.86%` so với CSV) · tổng `processed/` **`173.4 MB`** (`120` objects).
   - **Tổng chi phí `17` truy vấn `31` ngày (`benchmark_results_31days.csv`):** **`$0.004612`** (`17/17 SUCCEEDED`; `Q00a` CSV full scan `351.192 MiB` / `1,548 ms` → `Q00c` Parquet SNAPPY full scan `12.398 MiB` `-96.47%` / `1,259 ms` → `Q00f` Parquet SNAPPY 1 ngày `0.460 MiB` `-99.87%` / `518 ms`, billed sàn `10.00 MiB` = `$0.000048`).
   - **Tổng chi phí Cost Explorer (`01/12 – 28/12/2026`):** **`$0.77` / `$50.00`** (`1.54%` ngân sách Lab — `KMS $0.56`, `Glue $0.15`, `CloudWatch $0.02`, `Athena $0.02`, `S3 $0.01`, `Lambda/CFN/CloudShell $0.00`). Tag `Project=DataLake-S3-Glue-Athena` và `Owner=24110013-24110040` đã kiểm chứng trên CloudShell (`aws resourcegroupstaggingapi get-resources`) do Learner Lab chặn kích hoạt Cost Allocation Tags.
-  - **Video demo live (`≤ 10` phút):** `Demo_P620_24110013_24110040.mp4` — **`09:25`** (`1280×720`, `30 fps`, `39.98 MiB`, `1.25x`, cân âm lượng `-16 LUFS`, cả 2 thành viên cùng xuất hiện webcam & thuyết minh đúng phần worklog: Hào `04:58`, Nguyên `04:26`).
+  - **Video demo live (`≤ 10` phút):** `Demo_P620_24110013_24110040.mp4` — **`09:25`** (`1280×720`, `30 fps`, `39.98 MiB`, `1.25x`, cân âm lượng `-16 LUFS`, cả 2 thành viên cùng xuất hiện webcam & thuyết minh đúng phần worklog: Hào `04:58`, Nguyên `04:26`) — [Link Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR).
   - **Dọn dẹp sạch tài nguyên (`29/12/2026`):** Đã chạy `scripts/cleanup_all.sh` xóa sạch 3 stack dự án (`datalake-automation`, `datalake-glue`, `datalake-foundation`), S3 bucket trống (`0` buckets), KMS CMK `b153dc04-...` chuyển **`PendingDeletion`** (`DeletionDate: 2027-01-05`) — ngừng phát sinh phí ngay lập tức.
 
 | STT | File (trong `evidence/week4/`) | Phụ trách | Nội dung | Link trên GitHub | Trạng thái |
@@ -107,8 +107,8 @@
 | 2 | Architecture Diagram (`docs/architecture_diagram.png`) | **Hào** | Hoàn tất (`1537×908 px`, `6b953bc`) |
 | 3 | Source Code & IaC Templates (Link GitHub `main` + `README.md`) | **Hào** (IaC/README) · **Nguyên** (SQL/Scripts) | Hoàn tất (đủ mã nguồn, IaC & hướng dẫn deploy/cleanup) |
 | 4 | Evidence Folder (`evidence/week1..week4`, rõ Account ID/Region/giờ) | **Hào** (Cost/Tag/6 ảnh Cleanup) · **Nguyên** (Athena/S3/CSV/3 biểu đồ) | Hoàn tất đủ `week1..week4` (`14` tệp `week4`) |
-| 5 | Demo Video (`≤ 10` phút, live AWS, cả 2 SV cùng thuyết minh) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | Hoàn tất (`09:25`, `39.98 MiB`) |
-| 6 | Weekly Worklogs (`WORKLOG_WEEK1..4.md`, ≥ `8h`/SV/tuần) | **Hào** (phần Hào) · **Nguyên** (phần Nguyên) | Hoàn tất (`Hào 34.0h`, `Nguyên 33.5h`, tổng `67.5h`) |
+| 5 | Demo Video (`≤ 10` phút, live AWS, cả 2 SV cùng thuyết minh) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | Hoàn tất (`09:25`, `39.98 MiB` — [Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)) |
+| 6 | Weekly Worklogs (`WORKLOG_WEEK1..4.md`, ≥ `8h`/SV/tuần; Tuần 4 kèm mục AI 3 vế) | **Hào** (phần Hào) · **Nguyên** (phần Nguyên) | Hoàn tất (`Hào 34.0h`, `Nguyên 33.5h`, tổng `67.5h`) |
 | 7 | AI Usage Declaration (`AI_USAGE_DECLARATION.md` đủ 4 tuần + 3 vế) | **Hào** & **Nguyên** | Hoàn tất đủ 4 tuần + 3 vế + bảng đóng góp |
 | 8 | Cost Report & Cleanup Evidence (`cost_explorer_*.png`, `cleanup_*.png`) | **Hào** | Hoàn tất (`$0.77`, Tag Audit & 6 ảnh Cleanup) |
 
@@ -120,8 +120,8 @@
 - [x] Code/YAML/SQL & `README.md` trên Git, không dính credentials/key.
 - [x] Đủ ảnh Cost Explorer (Service & Tag) và 6 ảnh xác nhận xóa sạch 3 stack + S3 + KMS `Pending deletion`.
 - [x] Đủ kết quả kiểm thử tổng `31` ngày (`17/17 SUCCEEDED`, `$0.004612`), 3 biểu đồ PNG và minh chứng CloudWatch.
-- [x] Video demo `≤ 10` phút, chạy live AWS, cả 2 SV cùng thuyết minh (`Demo_P620_24110013_24110040.mp4`, `09:25`).
-- [x] Đủ 4 tuần worklog (`WORKLOG_WEEK1..4.md`, `≥ 8h`/SV/tuần, tổng `67.5h ≥ 64h`).
+- [x] Video demo `≤ 10` phút, chạy live AWS, cả 2 SV cùng thuyết minh (`Demo_P620_24110013_24110040.mp4`, `09:25`, [Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)).
+- [x] Đủ 4 tuần worklog (`WORKLOG_WEEK1..4.md`, `≥ 8h`/SV/tuần, tổng `67.5h ≥ 64h`; Tuần 4 có đủ mục AI hỗ trợ 3 vế `PROMPT em gửi` / `AI TẠO RA` / `SV ĐÃ SỬA`).
 - [x] Hoàn thiện `AI_USAGE_DECLARATION.md` đủ 4 tuần + 3 vế; cả 2 SV giải thích được mọi phần có sử dụng AI.
 - [x] Cả 2 SV đã rà soát toàn bộ `FINAL_REPORT` và sẵn sàng vấn đáp **Authorship Check**.
 - [x] Thư mục nộp đặt đúng tên **`P620_24110013_24110040`**.

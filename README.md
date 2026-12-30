@@ -9,6 +9,7 @@
 - **Thời gian thực hiện:** `08/12/2026 – 01/01/2027` (Tuần 1: `08/12 – 11/12` · Tuần 2: `12/12 – 18/12` · Tuần 3: `19/12 – 25/12` · Tuần 4: `26/12 – 01/01`)
 - **GitHub Repo:** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena
 - **Lịch sử commit (`main`):** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/commits/main/
+- **Video Demo Live (Google Drive):** https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR
 
 ---
 
@@ -353,7 +354,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 
 - **Báo cáo Tuần 4:** [`docs/REPORT_WEEK4.md`](docs/REPORT_WEEK4.md)
 - **Báo cáo tổng kết cuối kỳ (9 mục chuẩn + Least-Privilege Review Athena/Glue):** [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) · [`docs/FINAL_REPORT.docx`](docs/FINAL_REPORT.docx) · [`docs/FINAL_REPORT.pdf`](docs/FINAL_REPORT.pdf)
-- **Nhật ký công việc Tuần 4 (Phụ lục A):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
+- **Nhật ký công việc Tuần 4 (Phụ lục A – kèm mục AI hỗ trợ 3 vế theo yêu cầu Tuần 4):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
 - **Khai báo sử dụng AI (Phụ lục B – đủ 4 tuần + 3 vế):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
 
 ### 10.1. Thành phần bổ sung ở Tuần 4
@@ -364,7 +365,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 │   ├── FINAL_REPORT.md                    # Báo cáo tổng kết đồ án P620 (đủ 9 mục chuẩn)
 │   ├── FINAL_REPORT.docx                  # Bản nộp Word (15–30 trang, kèm trang bìa HCM-UTE & 27 ảnh)
 │   ├── FINAL_REPORT.pdf                   # Bản nộp PDF xuất từ FINAL_REPORT.docx
-│   └── WORKLOG_WEEK4.md                   # Nhật ký công việc Tuần 4 (Phụ lục A)
+│   └── WORKLOG_WEEK4.md                   # Nhật ký công việc Tuần 4 (Phụ lục A, kèm mục AI hỗ trợ 3 vế)
 ├── scripts/
 │   ├── cleanup_all.sh                     # Script xóa sạch 3 stack + S3 đúng thứ tự phụ thuộc (có xác nhận DELETE)
 │   └── generate_week4_charts.py           # Sinh 3 biểu đồ phân tích 31 ngày (300 DPI, matplotlib)
@@ -381,7 +382,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 | :--- | :---: | :---: | :--- |
 | Sơ đồ kiến trúc, `rebuild_all.sh`, `cleanup_all.sh` & Least-Privilege Review | **Hào** (`24110013`) | **Hoàn tất** | Sửa lỗi tham số `rebuild_all.sh`; xuất lại `docs/architecture_diagram.png` (`1537×908 px`); thêm `scripts/cleanup_all.sh` chuẩn `LF`; đối chiếu quyền tối thiểu `LabRole` (Athena/Glue/Lambda/KMS) |
 | Kiểm thử toàn vẹn `31` ngày (`Q11`, S3 `processed/`, CSV & 3 biểu đồ) | **Nguyên** (`24110040`) | **Hoàn tất (`28/12`)** | Khớp 100% **`3,475,204` dòng / `31` ngày** trên cả 3 lớp (`2.036 s`); S3 `processed/`: `parquet_snappy/` **`74.3 MB`** (`-78.86%`) & `parquet_uncompressed/` **`99.1 MB`** (`-71.80%`); benchmark **`17/17 SUCCEEDED`** (`$0.004612`, giảm `-96.47%` full scan & `-99.87%` 1 ngày) & đủ 3 biểu đồ `300 DPI` |
-| Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`), Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
+| Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`, [Link Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)), Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
 | Cost Explorer (`01/12–28/12/2026`) & Tag Audit | **Hào** (`24110013`) | **Hoàn tất** | Tổng chi phí **`$0.77` / `$50.00`** (`1.54%`: KMS `$0.56`, Glue `$0.15`, CW `$0.02`, Athena `$0.02`, S3 `$0.01`, Lambda `$0.00`); đã kiểm chứng đủ tag `Project`/`Owner` trên CloudShell |
 | Dọn dẹp sạch toàn bộ tài nguyên (`cleanup_all.sh`) | **Hào** (`24110013`) | **Hoàn tất (`29/12`)** | Đã xóa sạch 3 stack dự án, S3 `0` buckets, KMS CMK `b153dc04-...` chuyển **`Pending deletion`** (`2027-01-05`); lưu đủ 6 ảnh minh chứng tại `evidence/week4/cleanup_*.png` & bấm **End Lab** |
 | Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) | **Hoàn tất (`29/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`15–30` trang) và đóng gói đủ 8/8 hạng mục `P620_24110013_24110040` |
