@@ -6,7 +6,7 @@
 - **Nhóm thực hiện:**
   - Sinh viên 1: Trịnh Văn Phú Hào – MSSV: `24110013`
   - Sinh viên 2: Lê Đàm Nguyên – MSSV: `24110040` (Nhóm trưởng)
-- **Thời gian thực hiện:** `08/12/2026 – 01/01/2027` (Tuần 1: `08/12 – 11/12` · Tuần 2: `12/12 – 18/12` · Tuần 3: `19/12 – 25/12` · Tuần 4: `26/12 – 01/01`)
+- **Thời gian thực hiện:** `08/12/2026 – 01/01/2027` (Tuần 1: `08/12/2026 – 11/12/2026` · Tuần 2: `12/12/2026 – 18/12/2026` · Tuần 3: `19/12/2026 – 25/12/2026` · Tuần 4: `26/12/2026 – 01/01/2027`)
 - **GitHub Repo:** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena
 - **Lịch sử commit (`main`):** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/commits/main/
 - **Video Demo Live (Google Drive):** https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR
@@ -196,7 +196,7 @@ aws cloudformation delete-stack --region us-east-1 --stack-name datalake-foundat
 
 ## 5. Nhật ký Công việc Tuần 1 (Phụ lục A)
 
-- **Số giờ thực tế Tuần 1 (`08/12 – 11/12/2026`):** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.0` giờ**
+- **Số giờ thực tế Tuần 1 (`08/12/2026 – 11/12/2026`):** Trịnh Văn Phú Hào (`24110013`): **`8.5` giờ** · Lê Đàm Nguyên (`24110040`): **`8.0` giờ**
 - **Nhật ký chi tiết theo ngày (Phụ lục A):** [`docs/WORKLOG_WEEK1.md`](docs/WORKLOG_WEEK1.md)
 
 ---
@@ -380,12 +380,12 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 
 | Hạng mục | Phụ trách | Trạng thái | Kết quả thực tế |
 | :--- | :---: | :---: | :--- |
-| Sơ đồ kiến trúc, `rebuild_all.sh`, `cleanup_all.sh` & Least-Privilege Review | **Hào** (`24110013`) | **Hoàn tất** | Sửa lỗi tham số `rebuild_all.sh`; xuất lại `docs/architecture_diagram.png` (`1537×908 px`); thêm `scripts/cleanup_all.sh` chuẩn `LF`; đối chiếu quyền tối thiểu `LabRole` (Athena/Glue/Lambda/KMS) |
-| Kiểm thử toàn vẹn `31` ngày (`Q11`, S3 `processed/`, CSV & 3 biểu đồ) | **Nguyên** (`24110040`) | **Hoàn tất (`28/12`)** | Khớp 100% **`3,475,204` dòng / `31` ngày** trên cả 3 lớp (`2.036 s`); S3 `processed/`: `parquet_snappy/` **`74.3 MB`** (`-78.86%`) & `parquet_uncompressed/` **`99.1 MB`** (`-71.80%`); benchmark **`17/17 SUCCEEDED`** (`$0.004612`, giảm `-96.47%` full scan & `-99.87%` 1 ngày) & đủ 3 biểu đồ `300 DPI` |
-| Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`, [Link Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)), Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
-| Cost Explorer (`01/12–28/12/2026`) & Tag Audit | **Hào** (`24110013`) | **Hoàn tất** | Tổng chi phí **`$0.77` / `$50.00`** (`1.54%`: KMS `$0.56`, Glue `$0.15`, CW `$0.02`, Athena `$0.02`, S3 `$0.01`, Lambda `$0.00`); đã kiểm chứng đủ tag `Project`/`Owner` trên CloudShell |
+| Sơ đồ kiến trúc, `rebuild_all.sh`, `cleanup_all.sh` & Least-Privilege Review | **Hào** (`24110013`) | **Hoàn tất (`26/12`)** | Sửa lỗi tham số `rebuild_all.sh`; xuất lại `docs/architecture_diagram.png` (`1537×908 px`); thêm `scripts/cleanup_all.sh` chuẩn `LF`; đối chiếu quyền tối thiểu `LabRole` (Athena/Glue/Lambda/KMS) |
+| Kiểm thử toàn vẹn `31` ngày (`Q11`, S3 `processed/`, CSV & 3 biểu đồ) | **Nguyên** (`24110040`) | **Hoàn tất (`27/12` – `28/12`)** | Khớp 100% **`3,475,204` dòng / `31` ngày** trên cả 3 lớp (`2.036 s`); S3 `processed/`: `parquet_snappy/` **`74.3 MB`** (`-78.86%`) & `parquet_uncompressed/` **`99.1 MB`** (`-71.80%`); benchmark **`17/17 SUCCEEDED`** (`$0.004612`, giảm `-96.47%` full scan & `-99.87%` 1 ngày) & đủ 3 biểu đồ `300 DPI` |
+| Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất (`27/12` – `28/12`)** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`, [Link Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)), quay live ngày `27/12`, hậu kỳ `28/12`: Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
+| Cost Explorer (`01/12/2026 – 28/12/2026`) & Tag Audit | **Hào** (`24110013`) | **Hoàn tất (`28/12`)** | Tổng chi phí **`$0.77` / `$50.00`** (`1.54%`: KMS `$0.56`, Glue `$0.15`, CW `$0.02`, Athena `$0.02`, S3 `$0.01`, Lambda `$0.00`); đã kiểm chứng đủ tag `Project`/`Owner` trên CloudShell |
 | Dọn dẹp sạch toàn bộ tài nguyên (`cleanup_all.sh`) | **Hào** (`24110013`) | **Hoàn tất (`29/12`)** | Đã xóa sạch 3 stack dự án, S3 `0` buckets, KMS CMK `b153dc04-...` chuyển **`Pending deletion`** (`2027-01-05`); lưu đủ 6 ảnh minh chứng tại `evidence/week4/cleanup_*.png` & bấm **End Lab** |
-| Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) | **Hoàn tất (`29/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`15–30` trang) và đóng gói đủ 8/8 hạng mục `P620_24110013_24110040` |
+| Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) · **Hào** (`24110013`) | **Hoàn tất (`29/12` – `30/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`24` trang, bìa `30/12/2026`) và đóng gói đủ 8/8 hạng mục `P620_24110013_24110040` |
 
 ### 10.3. Lệnh dọn dẹp sạch tài nguyên (Bước cuối cùng trước khi nộp)
 
