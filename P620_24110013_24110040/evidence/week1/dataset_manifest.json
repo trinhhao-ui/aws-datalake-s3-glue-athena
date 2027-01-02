@@ -1,0 +1,201 @@
+{
+  "source_file": "yellow_tripdata_2025-01.parquet",
+  "target_month": "2025-01",
+  "raw_parquet_rows": 3475226,
+  "filtered_month_rows": 3475204,
+  "initial_days": 29,
+  "holdout_days": 2,
+  "holdout_dates": [
+    "2025-01-30",
+    "2025-01-31"
+  ],
+  "total_csv_mib": 351.46,
+  "partitions": [
+    {
+      "dt": "2025-01-01",
+      "split": "initial",
+      "rows": 90188,
+      "bytes": 9456996
+    },
+    {
+      "dt": "2025-01-02",
+      "split": "initial",
+      "rows": 84832,
+      "bytes": 9002689
+    },
+    {
+      "dt": "2025-01-03",
+      "split": "initial",
+      "rows": 91250,
+      "bytes": 9677242
+    },
+    {
+      "dt": "2025-01-04",
+      "split": "initial",
+      "rows": 97804,
+      "bytes": 10363791
+    },
+    {
+      "dt": "2025-01-05",
+      "split": "initial",
+      "rows": 79624,
+      "bytes": 8527859
+    },
+    {
+      "dt": "2025-01-06",
+      "split": "initial",
+      "rows": 80126,
+      "bytes": 8580013
+    },
+    {
+      "dt": "2025-01-07",
+      "split": "initial",
+      "rows": 100643,
+      "bytes": 10747641
+    },
+    {
+      "dt": "2025-01-08",
+      "split": "initial",
+      "rows": 113897,
+      "bytes": 12121126
+    },
+    {
+      "dt": "2025-01-09",
+      "split": "initial",
+      "rows": 119285,
+      "bytes": 12691569
+    },
+    {
+      "dt": "2025-01-10",
+      "split": "initial",
+      "rows": 111494,
+      "bytes": 11870301
+    },
+    {
+      "dt": "2025-01-11",
+      "split": "initial",
+      "rows": 121966,
+      "bytes": 12947767
+    },
+    {
+      "dt": "2025-01-12",
+      "split": "initial",
+      "rows": 102510,
+      "bytes": 10873168
+    },
+    {
+      "dt": "2025-01-13",
+      "split": "initial",
+      "rows": 100492,
+      "bytes": 10703387
+    },
+    {
+      "dt": "2025-01-14",
+      "split": "initial",
+      "rows": 121735,
+      "bytes": 12936280
+    },
+    {
+      "dt": "2025-01-15",
+      "split": "initial",
+      "rows": 125359,
+      "bytes": 13320728
+    },
+    {
+      "dt": "2025-01-16",
+      "split": "initial",
+      "rows": 138711,
+      "bytes": 14704066
+    },
+    {
+      "dt": "2025-01-17",
+      "split": "initial",
+      "rows": 120994,
+      "bytes": 12822591
+    },
+    {
+      "dt": "2025-01-18",
+      "split": "initial",
+      "rows": 119812,
+      "bytes": 12669133
+    },
+    {
+      "dt": "2025-01-19",
+      "split": "initial",
+      "rows": 118232,
+      "bytes": 12372501
+    },
+    {
+      "dt": "2025-01-20",
+      "split": "initial",
+      "rows": 90094,
+      "bytes": 9504789
+    },
+    {
+      "dt": "2025-01-21",
+      "split": "initial",
+      "rows": 117592,
+      "bytes": 12451339
+    },
+    {
+      "dt": "2025-01-22",
+      "split": "initial",
+      "rows": 127259,
+      "bytes": 13464138
+    },
+    {
+      "dt": "2025-01-23",
+      "split": "initial",
+      "rows": 138136,
+      "bytes": 14609544
+    },
+    {
+      "dt": "2025-01-24",
+      "split": "initial",
+      "rows": 129546,
+      "bytes": 13713944
+    },
+    {
+      "dt": "2025-01-25",
+      "split": "initial",
+      "rows": 136816,
+      "bytes": 14469075
+    },
+    {
+      "dt": "2025-01-26",
+      "split": "initial",
+      "rows": 102228,
+      "bytes": 10826407
+    },
+    {
+      "dt": "2025-01-27",
+      "split": "initial",
+      "rows": 93060,
+      "bytes": 9922677
+    },
+    {
+      "dt": "2025-01-28",
+      "split": "initial",
+      "rows": 114002,
+      "bytes": 12118505
+    },
+    {
+      "dt": "2025-01-29",
+      "split": "initial",
+      "rows": 120672,
+      "bytes": 12828466
+    },
+    {
+      "dt": "2025-01-30",
+      "split": "holdout",
+      "rows": 133266,
+      "bytes": 14134305
+    },
+    {
+      "dt": "2025-01-31",
+      "split": "holdout",
+      "rows": 133579,
+      "bytes": 14086604
+    }
+  ]
+}

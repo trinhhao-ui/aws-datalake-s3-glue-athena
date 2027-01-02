@@ -46,6 +46,3 @@
 | `29/12` – Tổng hợp `6` ảnh cleanup & xuất `FINAL_REPORT.docx`/`.pdf` (`15–30` trang) | Gemini | Nhờ viết script chuyển `docs/FINAL_REPORT.md` sang `FINAL_REPORT.docx` (`python-docx`) và `FINAL_REPORT.pdf` (Edge headless) chuẩn `15–30` trang có trang bìa HCM-UTE, bảng định dạng và nhúng đủ ảnh `evidence/week1..4/` | Script xuất DOCX/PDF và danh sách đối chiếu `8` hạng mục nộp + `12` ô Pre-Submission Checklist | Kiểm tra số trang thực tế (đạt khung `15–30` trang), định dạng `12` bảng và `27/27` ảnh nhúng (gồm đủ `6` ảnh cleanup), rà soát đồng bộ `WORKLOG_WEEK4.md`/`AI_USAGE_DECLARATION.md` (`7ba6bef`) |
 | `30/12` – Đồng kiểm bản hoàn thiện báo cáo & chốt gói nộp `P620_24110013_24110040` | Gemini | Nhờ rà soát đồng nhất thời gian/số liệu giữa `FINAL_REPORT`, `REPORT_WEEK4`, `WORKLOG_WEEK4`, `AI_USAGE_DECLARATION` và kiểm tra đủ `8/8` hạng mục nộp theo Student Guide | Bảng đối chiếu chi tiết giữa báo cáo, worklog, Git history và gói nộp `P620_24110013_24110040` | Tự đối chiếu bản PDF (`24` trang) và DOCX hoàn thiện, kiểm tra tự động `0` secrets / `0` placeholders và xác nhận đủ `8/8` hạng mục nộp sẵn sàng bàn giao |
 
----
-
-> **Ghi chú:** Toàn bộ bảng Khai báo Sử dụng AI cả 4 tuần (đủ 3 vế) cũng được tổng hợp thống nhất tại Phụ lục B – [`docs/AI_USAGE_DECLARATION.md`](AI_USAGE_DECLARATION.md).

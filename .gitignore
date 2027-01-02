@@ -17,6 +17,7 @@ processed/
 *.parquet
 *.csv
 !evidence/**/*.csv
+!P620_24110013_24110040/**/*.csv
 *.zip
 *.gz
 

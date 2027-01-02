@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Week 2 stack: AWS Glue Data Catalog Database and Glue Crawler
+  for NYC Yellow Taxi Data Lake (us-east-1, LabRole, CRAWL_NEW_FOLDERS_ONLY).
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: DataLake-S3-Glue-Athena
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Project
+  OwnerName:
+    Type: String
+    Default: '24110013-24110040'
+    AllowedPattern: '^[A-Za-z0-9._-]+$'
+    Description: Tag Owner (Student ID)
+  BucketName:
+    Type: String
+    Default: datalake-nyc-taxi-24110013-us-east-1
+    AllowedPattern: '^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$'
+    ConstraintDescription: Lowercase letters, numbers, and hyphens only (3-63 chars).
+    Description: Existing S3 Data Lake bucket name from Week 1
+  GlueDatabaseName:
+    Type: String
+    Default: datalake_nyc_taxi_db
+    AllowedPattern: '^[a-z0-9_]+$'
+    ConstraintDescription: Lowercase letters, numbers, and underscores only.
+    Description: Glue Data Catalog database name
+  CrawlerName:
+    Type: String
+    Default: nyc-taxi-raw-crawler
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+    Description: Glue Crawler name for raw/trips and raw/zones
+
+Resources:
+  DataLakeGlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: !Ref GlueDatabaseName
+        Description: Glue Data Catalog database for NYC Yellow Taxi Data Lake (raw CSV and processed Parquet)
+        LocationUri: !Sub 's3://${BucketName}/'
+
+  DataLakeGlueCrawler:
+    Type: AWS::Glue::Crawler
+    DependsOn: DataLakeGlueDatabase
+    Properties:
+      Name: !Ref CrawlerName
+      Role: !Sub 'arn:aws:iam::${AWS::AccountId}:role/LabRole'
+      DatabaseName: !Ref GlueDatabaseName
+      Description: Crawl raw/trips (partitioned dt=YYYY-MM-DD) and raw/zones as two separate S3 targets
+      Targets:
+        S3Targets:
+          - Path: !Sub 's3://${BucketName}/raw/trips/'
+          - Path: !Sub 's3://${BucketName}/raw/zones/'
+      RecrawlPolicy:
+        RecrawlBehavior: CRAWL_NEW_FOLDERS_ONLY
+      SchemaChangePolicy:
+        UpdateBehavior: LOG
+        DeleteBehavior: LOG
+      Tags:
+        Project: !Ref ProjectName
+        Owner: !Ref OwnerName
+
+Outputs:
+  GlueDatabaseNameOut:
+    Description: Glue Data Catalog database name
+    Value: !Ref DataLakeGlueDatabase
+  GlueCrawlerNameOut:
+    Description: Glue Crawler name
+    Value: !Ref DataLakeGlueCrawler
+  GlueCrawlerRoleArnOut:
+    Description: IAM role ARN used by Glue Crawler
+    Value: !Sub 'arn:aws:iam::${AWS::AccountId}:role/LabRole'
