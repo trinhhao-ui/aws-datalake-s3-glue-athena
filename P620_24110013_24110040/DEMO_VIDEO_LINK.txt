@@ -1,0 +1,16 @@
+DE TAI P620 - Data Lake on Amazon S3 with AWS Glue Crawler and Amazon Athena
+Nhom thuc hien:
+  - Trinh Van Phu Hao (MSSV: 24110013)
+  - Le Dam Nguyen (MSSV: 24110040 - Nhom truong)
+
+Link Video Demo Live tren AWS (Google Drive):
+https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR
+
+Thong tin video:
+  - Ten file: Demo_P620_24110013_24110040.mp4
+  - Thoi luong: 09:25 (<= 10:00), 1280x720, 39.98 MiB
+  - Phan trinh bay: Hao (04:58 - Kien truc, Ha tang, Bao mat, CloudWatch, Cost Explorer)
+                    Nguyen (04:26 - Athena 31 ngay, Parquet, Glue DQDL 69%, 3 Bieu do)
+
+Kho ma nguon GitHub (nhanh main):
+https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena

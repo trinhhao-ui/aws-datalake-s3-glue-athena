@@ -9,7 +9,8 @@
 - **Thời gian thực hiện:** `08/12/2026 – 01/01/2027` (Tuần 1: `08/12/2026 – 11/12/2026` · Tuần 2: `12/12/2026 – 18/12/2026` · Tuần 3: `19/12/2026 – 25/12/2026` · Tuần 4: `26/12/2026 – 01/01/2027`)
 - **GitHub Repo:** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena
 - **Lịch sử commit (`main`):** https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/commits/main/
-- **Gói nộp cuối kỳ (`P620_24110013_24110040`) & Video Demo Live (Google Drive):** https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR
+- **Thư mục đóng gói nộp cuối kỳ (`P620_24110013_24110040` trên GitHub):** [`P620_24110013_24110040/`](P620_24110013_24110040/) (https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/tree/main/P620_24110013_24110040)
+- **Video Demo Live (Google Drive):** https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR
 
 ---
 
@@ -356,7 +357,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 - **Báo cáo tổng kết cuối kỳ (9 mục chuẩn + Least-Privilege Review Athena/Glue):** [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) · [`docs/FINAL_REPORT.docx`](docs/FINAL_REPORT.docx) · [`docs/FINAL_REPORT.pdf`](docs/FINAL_REPORT.pdf)
 - **Nhật ký công việc Tuần 4 (Phụ lục A – kèm mục AI hỗ trợ 3 vế theo yêu cầu Tuần 4):** [`docs/WORKLOG_WEEK4.md`](docs/WORKLOG_WEEK4.md)
 - **Khai báo sử dụng AI (Phụ lục B – đủ 4 tuần + 3 vế):** [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md)
-- **Thư mục đóng gói nộp cuối kỳ (`P620_24110013_24110040` – đủ 8/8 hạng mục & Video Demo):** [Google Drive (`P620_24110013_24110040`)](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR) *(lưu trên Google Drive để tránh nhân đôi tệp minh chứng và video `39.98 MiB` trong Git)*
+- **Thư mục đóng gói nộp cuối kỳ (`P620_24110013_24110040` – đủ 8/8 hạng mục trên GitHub):** [`P620_24110013_24110040/`](P620_24110013_24110040/) *(đã commit đầy đủ báo cáo DOCX/PDF, sơ đồ, mã nguồn, IaC, minh chứng `week1..4`, worklogs, khai báo AI và `DEMO_VIDEO_LINK.txt` trỏ tới [Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR) cho tệp video `39.98 MiB`)*
 
 ### 10.1. Thành phần bổ sung ở Tuần 4
 
@@ -373,8 +374,15 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 ├── sql/
 │   ├── 03a_week4_sync_uncompressed_31days.sql # Đồng bộ 2 ngày holdout vào trips_parquet_uncompressed (chạy 1 lần)
 │   └── 03_week4_e2e_31days.sql            # Bộ 17 truy vấn kiểm thử tổng thể 31 ngày (3,475,204 dòng)
-└── evidence/
-    └── week4/                             # Minh chứng Athena 31 ngày, S3 processed/, 3 biểu đồ, Cost Explorer & Cleanup
+├── evidence/
+│   └── week4/                             # Minh chứng Athena 31 ngày, S3 processed/, 3 biểu đồ, Cost Explorer & Cleanup
+└── P620_24110013_24110040/                # Gói nộp cuối kỳ hoàn chỉnh (8/8 hạng mục + DEMO_VIDEO_LINK.txt)
+    ├── FINAL_REPORT.docx / .pdf           # Báo cáo tổng kết cuối kỳ (24 trang, bản nộp chính thức)
+    ├── DEMO_VIDEO_LINK.txt                # Liên kết Video Demo Live trên Google Drive (09:25, 39.98 MiB)
+    ├── README.md / requirements.txt       # Tài liệu tổng hợp & danh sách thư viện
+    ├── docs/                              # Báo cáo tuần 2–4, WORKLOG_WEEK1..4, AI_USAGE_DECLARATION, sơ đồ kiến trúc
+    ├── evidence/week1..4/                 # Toàn bộ ảnh chụp AWS, log, JSON và CSV benchmark 4 tuần
+    └── infrastructure/ · scripts/ · sql/  # Toàn bộ IaC CloudFormation, script tự động hóa và truy vấn SQL/DQDL
 ```
 
 ### 10.2. Tóm tắt kết quả Tuần 4 (tách rõ phần việc 2 thành viên)
@@ -386,7 +394,7 @@ Chi tiết phân công kiểm thử tổng thể `31` ngày, xuất Cost Explore
 | Video Demo Live trên AWS (`≤ 10` phút) | **Hào** (`04:58`) · **Nguyên** (`04:26`) | **Hoàn tất (`27/12` – `28/12`)** | `Demo_P620_24110013_24110040.mp4`: **`09:25`** (`1280×720`, `39.98 MiB`, [Link Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)), quay live ngày `27/12`, hậu kỳ `28/12`: Hào trình bày kiến trúc & hạ tầng/CloudWatch/Cost, Nguyên trình bày Athena 31 ngày, Parquet, Glue DQDL `69%` & 3 biểu đồ |
 | Cost Explorer (`01/12/2026 – 28/12/2026`) & Tag Audit | **Hào** (`24110013`) | **Hoàn tất (`28/12`)** | Tổng chi phí **`$0.77` / `$50.00`** (`1.54%`: KMS `$0.56`, Glue `$0.15`, CW `$0.02`, Athena `$0.02`, S3 `$0.01`, Lambda `$0.00`); đã kiểm chứng đủ tag `Project`/`Owner` trên CloudShell |
 | Dọn dẹp sạch toàn bộ tài nguyên (`cleanup_all.sh`) | **Hào** (`24110013`) | **Hoàn tất (`29/12`)** | Đã xóa sạch 3 stack dự án, S3 `0` buckets, KMS CMK `b153dc04-...` chuyển **`Pending deletion`** (`2027-01-05`); lưu đủ 6 ảnh minh chứng tại `evidence/week4/cleanup_*.png` & bấm **End Lab** |
-| Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) · **Hào** (`24110013`) | **Hoàn tất (`29/12` – `30/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`24` trang, bìa `30/12/2026`) và đóng gói đủ 8/8 hạng mục [`P620_24110013_24110040` (Google Drive)](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR) |
+| Báo cáo cuối `FINAL_REPORT` (`15–30` trang) & Đóng gói `P620_24110013_24110040` | **Nguyên** (`24110040`) · **Hào** (`24110013`) | **Hoàn tất (`29/12` – `30/12`)** | Hoàn thiện đủ 9 mục + số liệu `31` ngày + 6 ảnh cleanup; đã xuất `FINAL_REPORT.docx` & `FINAL_REPORT.pdf` (`24` trang, bìa `30/12/2026`) và đóng gói commit đủ 8/8 hạng mục tại [`P620_24110013_24110040/`](P620_24110013_24110040/) (kèm `DEMO_VIDEO_LINK.txt` trỏ [Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR)) |
 
 ### 10.3. Lệnh dọn dẹp sạch tài nguyên (Bước cuối cùng trước khi nộp)
 

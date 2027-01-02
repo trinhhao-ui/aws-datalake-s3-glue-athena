@@ -20,7 +20,7 @@ Bảng 1.1. Thông tin chung về đồ án thực hành
 | Môi trường AWS | AWS Academy Learner Lab, Account ID 0567-4580-1691, Region us-east-1, IAM LabRole |
 | Kho mã nguồn GitHub | https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena |
 | Video trình diễn trực tiếp | https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR |
-| Thư mục nộp cuối kỳ | P620_24110013_24110040 |
+| Thư mục nộp cuối kỳ | `P620_24110013_24110040/` — đã đóng gói và commit trên GitHub (`main`): https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/tree/main/P620_24110013_24110040 (video demo `.mp4` dẫn qua `DEMO_VIDEO_LINK.txt` trên Google Drive) |
 
 ### 1.2. Mục tiêu và phạm vi đề tài
 

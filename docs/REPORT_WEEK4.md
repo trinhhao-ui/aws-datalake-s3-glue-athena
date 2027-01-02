@@ -103,7 +103,9 @@
 
 ---
 
-## 4. Đóng gói nộp cuối kỳ (`P620_24110013_24110040`) & Pre-Submission Checklist
+## 4. Đóng gói nộp cuối kỳ ([`P620_24110013_24110040/`](../P620_24110013_24110040/)) & Pre-Submission Checklist
+
+Thư mục gói nộp cuối kỳ đã được đóng gói từ các tệp mới nhất trong kho và commit trực tiếp tại [`P620_24110013_24110040/`](../P620_24110013_24110040/) (nhánh `main`: https://github.com/trinhhao-ui/aws-datalake-s3-glue-athena/tree/main/P620_24110013_24110040) để hội đồng kiểm tra ngay. Riêng tệp video `.mp4` (`39.98 MiB`) lưu trên [Google Drive](https://drive.google.com/drive/folders/1iFWkEUPjpvZWIEIJQYKI9Gnq-EquiBRR) và được ghi liên kết trong `P620_24110013_24110040/DEMO_VIDEO_LINK.txt`.
 
 | # | Hạng mục nộp trong `P620_24110013_24110040` | Phụ trách chuẩn bị | Trạng thái |
 | :-: | :--- | :---: | :---: |
@@ -128,7 +130,7 @@
 - [x] Đủ 4 tuần worklog (`WORKLOG_WEEK1..4.md`, `≥ 8h`/SV/tuần, tổng `67.5h ≥ 64h`; Tuần 4 có đủ mục AI hỗ trợ 3 vế `PROMPT em gửi` / `AI TẠO RA` / `SV ĐÃ SỬA`).
 - [x] Hoàn thiện `AI_USAGE_DECLARATION.md` đủ 4 tuần + 3 vế; cả 2 SV giải thích được mọi phần có sử dụng AI.
 - [x] Cả 2 SV đã rà soát toàn bộ `FINAL_REPORT` và sẵn sàng vấn đáp **Authorship Check**.
-- [x] Thư mục nộp đặt đúng tên **`P620_24110013_24110040`**.
+- [x] Thư mục nộp đặt đúng tên **[`P620_24110013_24110040/`](../P620_24110013_24110040/)** và đã commit trực tiếp lên nhánh `main` của GitHub (kèm `DEMO_VIDEO_LINK.txt` trỏ Google Drive).
 
 ---
 
